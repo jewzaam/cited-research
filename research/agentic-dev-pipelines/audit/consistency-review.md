@@ -1,5 +1,27 @@
 # Consistency Review: agentic-dev-pipelines
 
+## Refresh review (2026-11-28)
+
+Scope: the full updated topic (README.md, agentic-dev-pipelines.md, citations.md, references/*.md), reviewed by an independent agent (Sonnet) with no research context. Result: 0 critical, 5 moderate and 6 minor findings. The engine tables reconcile: the Methodology table (43 + 21 + 9 + 4 + 6 = 83 new sources), the "Found by" lines in citations.md and the per-file "Search provenance (refresh)" tables all agree. No citation is undefined or unreferenced.
+
+| # | Severity | Finding | Status |
+|---|---|---|---|
+| 1 | Moderate | README said the refresh "kept these conclusions"; the deliverable says four were revised | **Status: RESOLVED** ("kept most ... and revised four") |
+| 2 | Moderate | README gave the 17% to 81.0% gate-miss range without the workload caveat | **Status: RESOLVED** ("different workloads" added) |
+| 3 | Moderate | README dropped "without a monitor" from the 94% sabotage figure | **Status: RESOLVED** (already present in Three Things; checked) |
+| 4 | Moderate | "[72] shares authors with [56]" was not supported by the entries | **Status: RESOLVED** ("includes an author thanked in [56]") |
+| 5 | Moderate | Decision Framework kept "stop and escalate on repeated denials" without the [122] caveat | **Status: RESOLVED** (caveat added) |
+| 6 | Minor | Limitations said every other scraper was down at both probes, but Wikipedia answered at the second | **Status: RESOLVED** |
+| 7 | Minor | Reflection called [170]–[172] a "notification" gap; they are about when and how agents ask | **Status: RESOLVED** |
+| 8 | Minor | Tier legend in citations.md defined tiers 1–3 only | **Status: RESOLVED** (tier 4 defined) |
+| 9 | Minor | [36] entry lacked the round and flag-for-human figures used in the text | **Status: RESOLVED** (figures confirmed in the fetched text and added) |
+| 10 | Minor | "240% rise in commits" not in the [173] extract | **Status: RESOLVED** (confirmed as commits; extract and text updated) |
+| 11 | Minor | [174]'s -18% lacked the confidence-interval caveat in the deliverable | **Status: RESOLVED** |
+
+The reviewer also asked for the probe inclusion in Yahoo's call count to be stated; the Methodology now says Yahoo and scholarly counts exclude their probes.
+
+## First run (2026-11-28)
+
 Scope: agentic-dev-pipelines.md, README.md, citations.md, references/*.md (5 files). Links to audit/ and report.md were not checked, as instructed.
 
 ## Summary

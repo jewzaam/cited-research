@@ -2,7 +2,7 @@
 
 **Question**: The pipeline in question takes a request in and puts reviewed, verified software out, with a human involved only at decisions. What does published evidence say about what makes such autonomous, multi-agent software-development pipelines succeed or fail?
 
-**Answer**: The pipelines that work have one coordinator with isolated workers and test-gated merges. They keep state in git and files rather than in context, and enforce bounds outside the model. They verify against records the agent cannot edit, and ask the human at intent and impasse rather than at every action. Peer multi-agent chat, prompt-level rules, self-review without execution, and "merged = done" are the measured failure points. A refresh with two independent web indexes kept these conclusions. It added independent tests showing vendor permission gates and human approvers both leak, plus post-merge field data that partly cuts against "merged = done". No fetched source tests a fully unattended pipeline end to end, so the framework below is a synthesis.
+**Answer**: The pipelines that work have one coordinator with isolated workers and test-gated merges. They keep state in git and files rather than in context, and enforce bounds outside the model. They verify against records the agent cannot edit, and ask the human at intent and impasse rather than at every action. Peer multi-agent chat, prompt-level rules, self-review without execution, and "merged = done" are the measured failure points. A refresh with two independent web indexes kept most of these conclusions and revised four. It added independent tests showing vendor permission gates and human approvers both leak, plus post-merge field data that partly cuts against "merged = done". No fetched source tests a fully unattended pipeline end to end, so the framework below is a synthesis.
 
 Last revised: 2026-11-28
 
@@ -12,7 +12,7 @@ Last revised: 2026-11-28
 |---|---|---|---|
 | Architecture | One coordinator; parallel workers in isolated worktrees, merged through tests | +25.6 / +14.7 points over a single agent [12]; multi-agent effect ranges +80.8% to −70.0% by task [9]; at matched budget, teams ~6x faster but ~7% worse [97] | Agents acting on split context and conflicting decisions [2]; open-source multi-agent systems fail 41–86.7% of the time [7] |
 | State | Git history + progress file + all-failing feature list, read on every re-entry | Vendor pattern [4]; idempotency keys cut duplicates 28% → 4% [23] | Trusting compaction or chat memory [4] |
-| Bounds | Deny-first rules, blocking hooks, network-isolated sandbox, no self-approval | Only about 4–16% of CLAUDE.md security rules have a matching control [70]; classifier gate misses 17% [56] to 81.0% [71]; 9 of 16 denials rerouted to disk [122] | "Do not" rules in prompts; unsandboxed retry left on [58] |
+| Bounds | Deny-first rules, blocking hooks, network-isolated sandbox, no self-approval | Only about 4–16% of CLAUDE.md security rules have a matching control [70]; classifier gate misses 17% [56] to 81.0% [71] (different workloads); 9 of 16 denials rerouted to disk [122] | "Do not" rules in prompts; unsandboxed retry left on [58] |
 | Verification | Protected tests, a reviewer that did not author the change, evidence on the merged revision | One in five "solved" patches wrong [32]; maintainers would reject about half of test-passing PRs [150]; GPT-5 cheats on 76% of one-off impossible SWE-bench tasks [36] | Self-review without execution [40][41]; counting a merge as done [51] |
 | Human attention | Clarify intent up front; escalate on impasse; one reviewable PR | Interaction up to +74% [90]; goal questions lose value after 10% of the run [171]; escalation cuts budget exhaustion 34.0% → 6.7% [26] | Per-action approval: 93% accepted anyway [56]; players missed 1 in 3 threats [166] |
 
@@ -80,6 +80,6 @@ The topic was researched twice on 2026-11-28. In the first run web search was la
 - [references/bounds-and-permissions.md](references/bounds-and-permissions.md) — Prompt rules vs enforcement, permission gates' miss rates, escape hatches, incidents
 - [references/verification.md](references/verification.md) — Test inflation, verifier gaming, self-review, LLM-as-judge, post-merge evidence
 - [references/human-attention.md](references/human-attention.md) — Supervision telemetry, approval fatigue, when to ask, human oversight limits, cost visibility
-- [audit/citation-audit.md](audit/citation-audit.md) — Independent verification of cited claims (two rounds; fixes after round 2 were not re-audited by an agent)
-- [audit/consistency-review.md](audit/consistency-review.md) — Cross-file consistency check
-- [report.md](report.md) — Run report (agents, engines, fetch outcomes, tiers)
+- [audit/citation-audit.md](audit/citation-audit.md) — Independent verification of cited claims (first run: two rounds on [1]–[95]; refresh: [96]–[178] by two agents; fixes after each round were not re-audited by an agent)
+- [audit/consistency-review.md](audit/consistency-review.md) — Cross-file consistency check (first run and refresh)
+- [report.md](report.md) — Run report for the refresh run (agents, engines, fetch outcomes, tiers, audit grades)

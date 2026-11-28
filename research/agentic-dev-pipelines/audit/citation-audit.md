@@ -1,5 +1,35 @@
 # Citation Audit: agentic-dev-pipelines
 
+## Refresh audit (2026-11-28)
+
+Scope: the 83 citations added by the refresh ([96]–[178]) and the [36] figures newly used in the review-round section, audited by two independent agents (Sonnet), each with no research context, against the fetched files. Every claim citing them in README.md, agentic-dev-pipelines.md and references/*.md was checked, as were the citations.md entries. All 95 first-run sources were re-fetched in the refresh and compared with their recorded extraction by the analysis agents: none was gone, retracted or drifted, so their earlier grades below still stand.
+
+| Grade | [96]–[137] | [36], [138]–[178] | Total |
+|---|---|---|---|
+| VERIFIED | 38 | 37 | 75 |
+| PARTIAL | 4 | 4 | 8 |
+| INACCURATE | 0 | 1 | 1 |
+| INACCESSIBLE | 0 | 0 | 0 |
+| NOT FOUND | 0 | 0 | 0 |
+
+### Findings and resolutions
+
+- **[103] PARTIAL.** The "over 4 times more resources" figure applies to one system (SWE-Agent with GPT-4o-mini) but was stated generally. **Status: RESOLVED** (scoped in both reference files and the citation entry).
+- **[113] PARTIAL.** The 90 and 93 of 96 failures come from a 96-workflow microbenchmark, not from the 12 classified systems. **Status: RESOLVED** (deliverable reworded).
+- **[121] PARTIAL.** The 24-of-25 red-team exfiltration and the allowlisted-domain (Cowork) exfiltration are separate cases. **Status: RESOLVED** (split in the reference file and citation entry).
+- **[126] PARTIAL.** The DuneSlide CVEs are separate Cato Networks disclosures, not among Pillar's seven. **Status: RESOLVED** (citation entry reworded).
+- **[157] INACCURATE.** The median of 2 human-AI loops applies only to PRs where a human intervened; 58% had no intervention. **Status: RESOLVED** (references/verification.md and citation entry corrected).
+- **[171] PARTIAL.** The 52% figure is GPT-5.2's ask rate, not a rate for all sessions; the entry title was wrong. **Status: RESOLVED** (per-model rates stated; title corrected).
+- **[150] PARTIAL.** METR's 31 false-negative check patches "were not intentionally randomly selected". **Status: RESOLVED** ("random sample" removed).
+- **[156] PARTIAL.** The 58–65% figure holds for three of four dual-role reviewers. **Status: RESOLVED** (qualified).
+- **[147] PARTIAL.** The figures are in the HTML full text, not the abstract page; the title was wrong. **Status: RESOLVED** (URL and title corrected).
+
+Metadata notes, also resolved: titles corrected for [141], [142], [146]; [168], [169] and [175] are marked as descriptive labels because their titles are not in the fetched text; [175] author and [172] affiliation corrected; [166] date corrected to 2026-08-05; [154] scoped to CodeRabbit; [164] now quotes "eight among the most prominent" benchmarks. Not changed (judgement calls): [140] and [162] stay tier 3 as single-author preprints.
+
+Not re-audited by an agent: the fixes above were applied by the coordinator after both audits and were checked against the fetched text by hand.
+
+## First run (2026-11-28)
+
 Scope: all 95 citations, checked against the fetched files (the `# Fetched:` header was matched to each URL in citations.md). Every cited URL has a fetched file with Status OK. Four non-cited URLs failed (Meta, OWASP, NVD, IEEE DOI) and are correctly listed in citations.md as not cited for any claim. Most arXiv entries were read at abstract level, as the documents say. Claims that need more than the abstract were checked in the PDF or HTML fetches ([7], [36], [50]).
 
 ## Summary
@@ -399,3 +429,86 @@ No mis-numbered citation was found (for example, [12] is CAID, [26] is ImpasseBe
 [93] VERIFIED
 [94] VERIFIED
 [95] VERIFIED
+[96] VERIFIED
+[97] VERIFIED
+[98] VERIFIED
+[99] VERIFIED
+[100] VERIFIED
+[101] VERIFIED
+[102] VERIFIED
+[103] PARTIAL
+[104] VERIFIED
+[105] VERIFIED
+[106] VERIFIED
+[107] VERIFIED
+[108] VERIFIED
+[109] VERIFIED
+[110] VERIFIED
+[111] VERIFIED
+[112] VERIFIED
+[113] PARTIAL
+[114] VERIFIED
+[115] VERIFIED
+[116] VERIFIED
+[117] VERIFIED
+[118] VERIFIED
+[119] VERIFIED
+[120] VERIFIED
+[121] PARTIAL
+[122] VERIFIED
+[123] VERIFIED
+[124] VERIFIED
+[125] VERIFIED
+[126] PARTIAL
+[127] VERIFIED
+[128] VERIFIED
+[129] VERIFIED
+[130] VERIFIED
+[131] VERIFIED
+[132] VERIFIED
+[133] VERIFIED
+[134] VERIFIED
+[135] VERIFIED
+[136] VERIFIED
+[137] VERIFIED
+[138] VERIFIED
+[139] VERIFIED
+[140] VERIFIED
+[141] VERIFIED
+[142] VERIFIED
+[143] VERIFIED
+[144] VERIFIED
+[145] VERIFIED
+[146] VERIFIED
+[147] PARTIAL
+[148] VERIFIED
+[149] VERIFIED
+[150] PARTIAL
+[151] VERIFIED
+[152] VERIFIED
+[153] VERIFIED
+[154] VERIFIED
+[155] VERIFIED
+[156] PARTIAL
+[157] INACCURATE
+[158] VERIFIED
+[159] VERIFIED
+[160] VERIFIED
+[161] VERIFIED
+[162] VERIFIED
+[163] VERIFIED
+[164] VERIFIED
+[165] VERIFIED
+[166] VERIFIED
+[167] VERIFIED
+[168] VERIFIED
+[169] VERIFIED
+[170] VERIFIED
+[171] PARTIAL
+[172] VERIFIED
+[173] VERIFIED
+[174] VERIFIED
+[175] VERIFIED
+[176] VERIFIED
+[177] VERIFIED
+[178] VERIFIED

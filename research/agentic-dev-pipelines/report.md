@@ -11,48 +11,52 @@ cited-research run report — agentic-dev-pipelines
 ============================================================
 
 AGENTS
-  dispatched 16, completed 16, lost 0 (0% signal loss)
-    ok             16  (100%)
+  dispatched 18, completed 18, lost 0 (0% signal loss)
+    ok             18  (100%)
 
 SEARCH
-  59 queries, 1032 results, 4 engines used
-  ! 9/59 queries returned a single wave (not two independent samples)
-    crossref       49
-    openalex       49
-    wikipedia-fulltext   49
-    yahoo          10
-    scholarly:A   488
-    scholarly:B   481
-    A              63
+  168 queries, 2167 results, 6 engines used
+  ! 130/168 queries returned a single wave (not two independent samples)
+    brave          68
+    yahoo          65
+    crossref       22
+    openalex       22
+    wikipedia-fulltext   22
+    marginalia     13
+    brave:A      1309
+    A             434
+    scholarly:A   220
+    scholarly:B   204
 
 FETCH
-  133 attempted, 117 usable, 16 failed (12.0%)
+  245 attempted, 230 usable, 15 failed (6.1%)
   failures by HTTP status:
-    403            11  blocked (bot protection or forbidden)
-    502             2  upstream error (service could not reach the site)
+    403            10  blocked (bot protection or forbidden)
     other           2  no status code recorded
     404             1  not found
+    429             1  rate limited
+    502             1  upstream error (service could not reach the site)
   hosts failing more than once — candidates for a
   policy entry or a different retrieval route:
-    doi.org                                       10
-    ai.meta.com                                    2
-    genai.owasp.org                                2
-  22 pages fetched successfully but never cited (19% of usable fetches)
+    doi.org                                        5
+    dl.acm.org                                     4
+  52 pages fetched successfully but never cited (23% of usable fetches)
 
 CITATIONS
-  95 defined, 95 referenced in prose, 0 marked access-failed
-    Tier 1         14  (15%)
-    Tier 2         60  (63%)
-    Tier 3         21  (22%)
-    Tier 4          0  (0%)
+  178 defined, 178 referenced in prose, 0 marked access-failed
+    Tier 1         24  (13%)
+    Tier 2        112  (63%)
+    Tier 3         35  (20%)
+    Tier 4          7  (4%)
 
 VERIFICATION
-  95 citations audited, 93 verified (98%), 2 not
-    VERIFIED       93  (98%)
-    PARTIAL         2  (2%)
+  178 citations audited, 167 verified (94%), 11 not
+    VERIFIED      167  (94%)
+    PARTIAL        10  (6%)
+    INACCURATE      1  (1%)
 
 COST AND EFFORT
-  scoped from 2026-11-28T16:08:50.917Z (bootstrap_tmp.sh 'started' marker)
+  scoped from 2026-11-28T19:51:20.302Z (bootstrap_tmp.sh 'started' marker)
   no session transcript found — token accounting unavailable
 
 ENVIRONMENT

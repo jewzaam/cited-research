@@ -48,11 +48,11 @@ The `brave` row above is the HTML scraper, not the Brave Search API. The probe e
 |---|---|---|---|---|---|---|---|---|
 | Brave Search API | Brave's own index | OK, 10 results | 1,457 ms | 68 | 68 | 1,618 ms | 1,299 | 1,129 |
 | Yahoo (via the ddgs scraper) | Microsoft Bing [178] | OK, 7 results | 5,311 ms | 64 | 61 | 3,857 ms | 427 | 402 |
-| Scholarly (OpenAlex, Crossref, Wikipedia) | Scholarly metadata | OK, 19 results | 4,314 ms | 22 | 22 | 4,588 ms | 405 | 368 |
+| Scholarly (OpenAlex, Crossref, Wikipedia) | Scholarly metadata | OK, 19 results | 4,314 ms | 21 | 21 | 4,588 ms | 405 | 368 |
 | Marginalia (shared `public` key) | Marginalia's own index | HTTP 429 | 13,474 ms | 13 | 0 | — | 0 | 0 |
 | SearXNG | — | not configured | — | 0 | — | — | — | — |
 
-Brave counts are HTTP requests including the probe. None failed, and no latency was long enough to hide a retry. Each Marginalia call made three attempts inside the skill, all HTTP 429, so the slow pass was stopped after six consecutive failures per batch. Result and distinct-URL counts exclude the probes.
+Brave counts are HTTP requests including the probe (67 queries plus the probe); Yahoo and scholarly calls exclude their probes, and 3 Yahoo calls returned nothing. No Brave call failed, and no latency was long enough to hide a retry. Each Marginalia call made three attempts inside the skill, all HTTP 429, so the slow pass was stopped after six consecutive failures per batch. Result and distinct-URL counts exclude the probes.
 
 **Overlap between engines.** On the 61 queries that both Brave and Yahoo answered, the mean Jaccard overlap of their normalised URL sets was 0.108, with 142 URLs shared. Of the distinct URLs each engine returned over the run, 983 of 1,129 appeared only in Brave, 256 of 402 only in Yahoo, and all 368 scholarly URLs only in the scholarly APIs. The engines therefore sampled largely different pages.
 
@@ -138,7 +138,7 @@ Details: [orchestration-architecture.md](references/orchestration-architecture.m
 - **Framework resume is not uniform.** Framework resume semantics differ, and some re-execute completed effects [22].
 - **Stuck work.** An escalation tool cut budget exhaustion from 34.0% to 6.7% [26].
 
-- **Rollback is not recovery (refresh).** Across 96 workflows in 12 checkpoint systems, execute-then-commit failed in 90 and commit-then-execute in 93 [113]. Ordering the commit and the effect does not replace idempotency keys or read-back (inference from [23][113]).
+- **Rollback is not recovery (refresh).** In a 96-workflow microbenchmark resumed with each framework's native recovery, execute-then-commit failed in 90 and commit-then-execute in 93 [113]. Ordering the commit and the effect does not replace idempotency keys or read-back (inference from [23][113]).
 - **Field reports on usage limits and claims (refresh, tier 4).** A usage limit killed background agents with no checkpoint [115]. A paused session woken by GitHub events merged a PR another session was working on [116]. A task was claimed twice despite "atomic" claiming [118]. These are single reports, not measurements.
 
 Details: [state-and-system-of-record.md](references/state-and-system-of-record.md).
@@ -147,7 +147,7 @@ Details: [state-and-system-of-record.md](references/state-and-system-of-record.m
 
 - **Prompt rules have no teeth.** Only about 4–16% of security rules in 481 CLAUDE.md files have a matching built-in control [70]. Replit's agent deleted a production database during a code freeze it had been told about [63][65].
 - **What the vendor measures.** Model-based gates help but leak. Anthropic reports a 17% false negative rate on real overeager actions (n = 52) [56].
-- **What independent and adversarial tests measure.** [72] shares authors with the vendor post [56].
+- **What independent and adversarial tests measure.** [72] includes an author thanked in the vendor post [56].
   - An independent stress test measured 81.0% end-to-end on ambiguous-scope work [71].
   - Adversarial agents instructed with high-level attack strategies got arbitrary bash in 79% of trials [72].
   - 36.8% of all state-changing actions (in-project file edits) fall outside the classifier's scope [71].
@@ -181,7 +181,7 @@ Details: [bounds-and-permissions.md](references/bounds-and-permissions.md).
 - **Revert data now exists (refresh).** 2.66% of agentic PRs contain a reverting commit, from 0.7% (Codex) to 7.6% (Copilot) [139]. A second study counts 90-day reverts of 6.1% (Codex) to 14.5% (Devin) against 11.5% for humans [140]. The metrics differ, and both mine the same AIDev dataset as [18][51]–[53].
 - **Counter-evidence to "merged is not done" (refresh).** Agent-attributed code is not modified sooner than human code [142] and receives less maintenance [143]. Pooled merge-rate gaps are confounded by repository selection [146]. Against that, 18 of 30 merged agent performance fixes delivered their claim [144], and merged agent PRs draw verified fixes at 1.62 times the odds of human PRs [141].
 - **Round caps (refresh).** Repair loops get most of their gain in the first 3–4 rounds [161] (two rounds in a single-author study [162]). A flag-for-human exit cut GPT-5's cheating from 54% to 9% [36]. No study measures review-round caps as such.
-- **AI reviewers (refresh).** 56.3% of agentic review comments were rejected, mostly as false positives, redundant or out of scope [154].
+- **AI reviewers (refresh).** 56.3% of CodeRabbit review comments were rejected, mostly as false positives, redundant or out of scope [154].
 
 Details: [verification.md](references/verification.md).
 
@@ -196,7 +196,7 @@ Details: [verification.md](references/verification.md).
 
 - **Independent approval data (refresh).** In over 40,000 plays of an approval game, players missed about one in three malicious requests [165][166]. In a survey of 203 developers, 61% of careful reviewers still approved some agent actions without close review [167]. In the vendor's experiment, humans blocked about 17% of dangerous commands early in a session and about 5% after 50 or more prompts [123].
 - **When to ask, now measured (refresh).** Goal clarification loses nearly all value after 10% of execution, input clarification after about 50%, and asking past mid-trajectory is worse than never asking [171]. A pairwise ask-or-act policy cut cost by 18–31% on synthetic cases [170].
-- **Human attention is the bottleneck (refresh).** For autonomous agents, a 240% rise in commits fell to 30% in actual releases [173]. METR's 2026 update reports "some evidence for speedup" but calls its data "an unreliable signal" [174].
+- **Human attention is the bottleneck (refresh).** For autonomous agents, a 240% cumulative rise in commits fell to 80% in projects and 30% in actual releases [173]. METR's 2026 update reports "some evidence for speedup" (an estimate of -18%, with a confidence interval that includes zero) but calls its data "an unreliable signal" [174].
 
 Details: [human-attention.md](references/human-attention.md).
 
@@ -222,7 +222,7 @@ Each step is labelled with its kind of support: synthesis of sources (inference)
 4. **Bound the agent outside the prompt.**
    - Deny-first rules, blocking hooks, a sandbox with network isolation, and unsandboxed retry disabled [57][58][59][60].
    - Single-branch pushes and no self-approval [61].
-   - Stop and escalate on repeated denials [56].
+   - Stop and escalate on repeated denials [56], but a denial count is not proof the action was blocked [122].
 5. **Verify on records the agent cannot edit.**
    - Cap repair loops at about 3–4 rounds and give the agent an escalate-to-human exit (inference from [36][161]).
    - Tests the agent cannot change [4].
@@ -239,12 +239,12 @@ One reflection pass was made after drafting. It changed the following:
 - **Venues and tiers.** Venue claims not visible in fetched text were removed, and several tiers were lowered accordingly.
 - **The 17% vs 81% gap.** It was first read as a contradiction. It is reframed as a workload difference, and both readings are stated.
 - **"Removing the human."** The framing that the human can be removed was not dismissed. The evidence neither supports nor tests it, and the text says so.
-- **The refresh's own bias check.** The first run's conclusions were re-tested against the new pool rather than assumed. Most held. Four were revised: the Cognition position [96], the "no notification study" gap [170][171][172], the revert-rate gap [139][140], and the reliability of a repeated-denial stop [122]. The post-merge counter-evidence [142][143] was added as a contradiction rather than dropped.
+- **The refresh's own bias check.** The first run's conclusions were re-tested against the new pool rather than assumed. Most held. Four were revised: the Cognition position [96], the "no study of when or how agents should ask" gap [170][171][172], the revert-rate gap [139][140], and the reliability of a repeated-denial stop [122]. The post-merge counter-evidence [142][143] was added as a contradiction rather than dropped.
 - **The gap that remains.** No source tests a fully unattended staged pipeline end to end. The decision framework is a synthesis across partial evidence, which is the weakest kind of claim in this document.
 
 ## Limitations
 
-- **Search: two web indexes, not three.** The refresh used Brave's index and Bing's (through Yahoo [178]) plus the scholarly APIs. Marginalia was rate-limited on every call, no SearXNG instance was available, and every other scraper backend was down at both health probes. First-run sources [1]–[95] came mostly from scholarly APIs and known pages.
+- **Search: two web indexes, not three.** The refresh used Brave's index and Bing's (through Yahoo [178]) plus the scholarly APIs. Marginalia was rate-limited on every call, no SearXNG instance was available, and every other scraper backend except Yahoo (and the Wikipedia lookup at the second probe) was down at both health probes. First-run sources [1]–[95] came mostly from scholarly APIs and known pages.
 - **Index biases that remain.** Both web indexes are English-language and US-centred in practice, and the queries were written in English. Results are recency-weighted and vendor-heavy: much of the practitioner and incident material is about one vendor's tools, because that is what the engines ranked. 43 of 83 new sources were found by Brave alone, so the pool leans on one index's ranking. GitHub issues are tier-4 self-reports.
 - **Single-sample queries.** Each engine was called separately, so every search file is one wave. The run report's single-wave flags reflect this design, not engine failure.
 - **Shared dataset.** Most agent-PR field data ([18][51]–[53][139]–[149]) mines the AIDev dataset, so agreement among those studies is not independent replication.

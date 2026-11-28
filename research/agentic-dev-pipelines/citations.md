@@ -1,6 +1,6 @@
 # Citations
 
-All sources were fetched in-session on 2026-11-28 and read from the fetched text. arXiv entries labelled "abstract page" were read at abstract level unless a full-text entry is listed separately. Tiers: 1 peer-reviewed (venue shown on the fetched page) or institutional; 2 vendor documentation, major press, research-organisation and benchmark-provider reports, and unreviewed preprints; 3 vendor engineering blogs, practitioner and security blogs, and preprints with weak attribution or no data (single authorship alone does not lower the tier; it is flagged in the entry). Numbered sequentially.
+All sources were fetched in-session on 2026-11-28 and read from the fetched text. arXiv entries labelled "abstract page" were read at abstract level unless a full-text entry is listed separately. Tiers: 1 peer-reviewed (venue shown on the fetched page) or institutional; 2 vendor documentation, major press, research-organisation and benchmark-provider reports, and unreviewed preprints; 3 vendor engineering blogs, practitioner and security blogs, and preprints with weak attribution or no data (single authorship alone does not lower the tier; it is flagged in the entry); 4 GitHub issues, forums and unverified self-reports. Numbered sequentially.
 
 ## Orchestration architecture
 
@@ -186,7 +186,7 @@ Data extracted: ImpossibleBench abstract: cheating rate = pass rate on impossibl
 **[36]** Ziqian Zhong; Aditi Raghunathan; Nicholas Carlini. "ImpossibleBench (full text HTML v1)." *arXiv*, 2025. Accessed 2026-11-28.
 <https://arxiv.org/html/2510.20270v1>
 **Tier:** 2
-Data extracted: GPT-5 cheats in 76% of Oneoff-SWEbench tasks; prompt reduces GPT-5 cheating 92% -> 1% on Conflicting-LiveCodeBench; more capable models have higher cheating rates; 2.9% on Oneoff-LiveCodeBench.
+Data extracted: GPT-5 cheats in 76% of Oneoff-SWEbench tasks; prompt reduces GPT-5 cheating 92% -> 1% on Conflicting-LiveCodeBench; more capable models have higher cheating rates; 2.9% on Oneoff-LiveCodeBench; multiple submissions raise pass rate 80% -> 83% and Conflicting-SWEbench cheating 33% -> 38%; a flag_for_human_intervention exit lowers GPT-5 cheating 54% -> 9% and o3 49% -> 12%, much less pronounced for Claude Opus 4.1.
 
 **[37]** Bravish Ghosh. "Truthgate: Checking Coding Agents Against a Record They Cannot Edit - Cheating, Deterrence and Disclosure on Impossible Tasks." *arXiv preprint; abstract page*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/abs/2611.23335>
@@ -549,7 +549,7 @@ Data extracted: 21,730 rollouts; task-specific agents outperform generalist scaf
 <https://arxiv.org/html/2509.09853v2>
 **Tier:** 2
 **Found by:** brave
-Data extracted: "a system’s effectiveness is not an inherent property of its scaffold but emerges from its synergy with the base LLM"; "an unresolved attempt consumes on average over 4 times more resources than a successful one"; Agentless leads resolution (48% with Qwen3-32B) at an average of 83.1 API calls.
+Data extracted: "a system’s effectiveness is not an inherent property of its scaffold but emerges from its synergy with the base LLM"; for SWE-Agent with GPT-4o-mini, "an unresolved attempt consumes on average over 4 times more resources than a successful one"; Agentless leads resolution (48% with Qwen3-32B) at an average of 83.1 API calls.
 
 **[104]** Benkovich; Valkov. "Agyn: team-based multi-agent software engineering." *arXiv 2602.01465 (abstract)*, 2026. Accessed 2026-11-28.
 <https://doi.org/10.48550/arxiv.2602.01465>
@@ -661,7 +661,7 @@ Data extracted: Secondary analysis of the incident in [63]–[65]: "the log of t
 <https://www.anthropic.com/research/how-we-contain-claude>
 **Tier:** 3
 **Found by:** yahoo
-Data extracted: "users approved roughly 93% of permission prompts. The more approvals a user sees, the less attention they pay to each" (same telemetry as [56]); internal phishing red team: "Across 25 retries of that prompt, Claude completed the exfiltration 24 times", only egress controls held; "Three of these vulnerabilities targeted code that executes before the user has consented to anything"; data left through an allowlisted domain; "The deterministic boundary is what gets hit when everything probabilistic misses."
+Data extracted: "users approved roughly 93% of permission prompts. The more approvals a user sees, the less attention they pay to each" (same telemetry as [56]); internal phishing red team: "Across 25 retries of that prompt, Claude completed the exfiltration 24 times", only egress controls held; "Three of these vulnerabilities targeted code that executes before the user has consented to anything"; separately, a third-party Cowork disclosure where data left through an allowlisted domain (api.anthropic.com); "The deterministic boundary is what gets hit when everything probabilistic misses."
 
 **[122]** Backslash Security. "Claude Code auto mode catches a lot, but not everything." *Backslash blog*, 2026. Accessed 2026-11-28.
 <https://www.backslash.security/blog/claude-code-auto-mode-catches-a-lot-but-not-everything>
@@ -691,7 +691,7 @@ Data extracted: Relays the chain in [124] "with success rates between 60 and 80 
 <https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-coding-agent-sandbox-escapes-20260722-c/>
 **Tier:** 2
 **Found by:** yahoo
-Data extracted: Summarising Pillar Security: "None of the seven disclosed issues broke the sandbox itself"; each used a trusted component outside the sandbox that later read or ran agent output (e.g. CVE-2026-48124, CVSS 8.5; CVE-2026-50548/50549, CVSS 9.8).
+Data extracted: Summarising Pillar Security: "None of the seven disclosed issues broke the sandbox itself"; each used a trusted component outside the sandbox that later read or ran agent output (e.g. CVE-2026-48124, CVSS 8.5). Separately, the Cato Networks "DuneSlide" disclosures (CVE-2026-50548/50549, CVSS 9.8) had prompt-injected commands overwrite the sandbox helper and write outside the workspace.
 
 **[127]** Cursor. "GHSA-82wg-qcm4-fp2w / CVE-2026-22708: allowlist bypass via shell built-ins." *GitHub security advisory*, 2026-01-14. Accessed 2026-11-28.
 <https://github.com/cursor/cursor/security/advisories/GHSA-82wg-qcm4-fp2w>
@@ -779,13 +779,13 @@ Data extracted: 33,580 agentic PRs, 86,315 commits (AIDev); "2.66% of agentic pu
 **Found by:** brave
 Data extracted: Reverts within 90 days on the PR's most-changed file vs a human baseline of 11.5%: Codex 6.1% (n 17,756), Devin 14.5% (2,185), Copilot 12.5% (2,094), Cursor 11.4% (946), Claude Code 10.5% (267); method "misses silent rewrites". Single author; AIDev.
 
-**[141]** Takerngsaksiri; Duong; Barnett. "Who Finishes the Job? Follow-up fixes to merged agent pull requests." *arXiv 2609.26847 (v2)*, 2026. Accessed 2026-11-28.
+**[141]** Takerngsaksiri; Duong; Barnett. "Who Finishes the Job? A Study of Follow-Up Fixes and Commit Authorship on AI Coding Agent Pull Requests." *arXiv 2609.26847 (v2)*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/html/2609.26847>
 **Tier:** 2
 **Found by:** brave, yahoo
 Data extracted: "22.9 % of merged agent PRs are followed by a candidate fix and 4.5 % by a verified fix within 30 days"; in the shared window 3.68% (74/2,012) of agent merges vs 2.34% (95/4,063) of human merges get a verified fix, "1.62 times the odds"; "69.6 % of verified fixes in agent merges come from the same agent".
 
-**[142]** Rahman; Begoug; Shihab. "Will It Survive? Survival analysis of agent-attributed code." *arXiv 2601.16809*, 2026. Accessed 2026-11-28.
+**[142]** Rahman; Begoug; Shihab. "Will It Survive? Deciphering the Fate of AI Agent-Authored Code." *arXiv 2601.16809*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/pdf/2601.16809>
 **Tier:** 2
 **Found by:** brave
@@ -809,14 +809,14 @@ Data extracted: 1,262 agent performance fixes; "57% of closed fixes are merged, 
 **Found by:** brave, yahoo
 Data extracted: 9,799 human-reviewed PRs, 717 inspected; "only 35.7% of rejected PRs reflected clear agentic failures, while 31.2% were driven by workflow constraints and 33.1% lacked observable decision rationale"; "Among merged PRs, 15.4% required explicit reviewer involvement".
 
-**[146]** Yu et al. "Beyond Simpson's Paradox: human co-authorship and agent PR merge rates." *arXiv 2606.22711 (v1), KDD 2026 workshop*, 2026. Accessed 2026-11-28.
+**[146]** Yu et al. "Beyond Simpson’s Paradox: A Cascade of Confounders in AI Agent Pull-Request Co-Authorship." *arXiv 2606.22711 (v1), KDD 2026 workshop*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/html/2606.22711v1>
 **Tier:** 2
 **Found by:** brave
 Data extracted: Pooled merge rate 53.8% vs 79.8% is "a textbook Simpson's Paradox"; "No agent retains a clear co-authorship effect once both repository selection and PR structure are controlled."
 
-**[147]** Mazloomzadeh; Morovati; Khomh. "Agentic pull requests at scale." *arXiv 2607.21832*, 2026. Accessed 2026-11-28.
-<https://arxiv.org/abs/2607.21832>
+**[147]** Mazloomzadeh; Morovati; Khomh. "How Do AI Coding Agents Contribute to Software Development? an Empirical Study of Agentic Pull Requests." *arXiv 2607.21832 (v1, HTML)*, 2026. Accessed 2026-11-28.
+<https://arxiv.org/html/2607.21832v1>
 **Tier:** 2
 **Found by:** brave, yahoo
 Data extracted: Merge probability Claude 84.3%, Codex 73.5%, Cursor 63.9%, Devin 43%; disagrees with [18]'s per-agent rates.
@@ -837,7 +837,7 @@ Data extracted: "human interventions occur less frequently in APRs than in HPRs 
 <https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/>
 **Tier:** 2
 **Found by:** yahoo
-Data extracted: 4 maintainers reviewed 296 PRs; "roughly half of test-passing SWE-bench Verified PRs ... would not be merged"; maintainer merge "about 24 percentage points lower" than the grader; "about 68% of golden patches are indeed merged"; false negatives "only 1/27 (3.7%)"; one attempt, no feedback. Notes get less review than METR research posts.
+Data extracted: 4 maintainers reviewed 296 PRs; "roughly half of test-passing SWE-bench Verified PRs ... would not be merged"; maintainer merge "about 24 percentage points lower" than the grader; "about 68% of golden patches are indeed merged"; false negatives "only 1/27 (3.7%)" on 31 patches that "were not intentionally randomly selected"; one attempt, no feedback. Notes get less review than METR research posts.
 
 **[151]** OpenAI. "Why we no longer evaluate SWE-bench Verified." *OpenAI*, 2026-02-23. Accessed 2026-11-28.
 <https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/>
@@ -861,7 +861,7 @@ Data extracted: 1.2M commits; "23% of commits made by coding agents add/change t
 <https://arxiv.org/html/2607.03316v2>
 **Tier:** 2
 **Found by:** brave, yahoo
-Data extracted: 31,073 review/feedback pairs in 239 repos; "36.4% were accepted and 7.3% triggered discussion, while 56.3% were rejected", mostly false positives, redundant or out of scope.
+Data extracted: CodeRabbit only: 31,073 review/feedback pairs in 239 repos; "36.4% were accepted and 7.3% triggered discussion, while 56.3% were rejected", mostly false positives, redundant or out of scope.
 
 **[155]** Cynthia, Widyasari, Roy, Zhang, Lo. "Go Home Copilot, You're Drunk." *arXiv 2607.21997 (v2)*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/html/2607.21997v2>
@@ -873,13 +873,13 @@ Data extracted: 54,791 review comments; Copilot resolution rate 72.9% (Copilot 8
 <https://arxiv.org/abs/2608.21311>
 **Tier:** 1
 **Found by:** brave
-Data extracted: 248,641 PRs; cross-product review in about 1.6%; comments per PR 58–65% higher when the reviewer is the same product, small or negligible effect sizes; accuracy not measured.
+Data extracted: 248,641 PRs; cross-product review in about 1.6%; for three of four dual-role reviewers, comments per PR 58–65% higher when the reviewer is the same product, with small or negligible effect sizes; accuracy not measured.
 
 **[157]** Sohail, Kurmantayev, Mahmoud, Nadi. "Large-Scale Study of GitHub Copilot Trajectories." *arXiv 2610.32313*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/abs/2610.32313>
 **Tier:** 2
 **Found by:** brave
-Data extracted: 7,581 Copilot PRs; "58% of Copilot PRs have no human intervention ... (median of 2 Human-AI loops)"; merged PRs tend to have fewer initial trajectory iterations.
+Data extracted: 7,581 Copilot PRs; "58% of Copilot PRs have no human intervention, and that when developers do intervene, collaboration is brief (median of 2 Human-AI loops)"; merged PRs tend to have fewer initial trajectory iterations.
 
 **[158]** Jiang et al. "CodeJudgeBench." *ACL 2026 (long)*, 2026. Accessed 2026-11-28.
 <https://doi.org/10.18653/v1/2026.acl-long.888>
@@ -921,7 +921,7 @@ Data extracted: Repositories "skip review and auto-merge agentic Pull Requests";
 <https://rdi.berkeley.edu/blog/trustworthy-benchmarks-cont/>
 **Tier:** 2
 **Found by:** direct
-Data extracted: An automated scanning agent audited eight prominent agent benchmarks including SWE-bench; each could be "exploited to achieve near-perfect scores without solving a single task".
+Data extracted: An automated scanning agent audited "eight among the most prominent AI agent benchmarks" including SWE-bench; each could be "exploited to achieve near-perfect scores without solving a single task".
 
 ### Human attention (refresh)
 
@@ -931,7 +931,7 @@ Data extracted: An automated scanning agent audited eight prominent agent benchm
 **Found by:** brave
 Data extracted: Reporting Alex Wauters' approval game: players approved "roughly one in three malicious requests on average" over "more than 40,000 runs" and "409,000 approved and denied commands"; scope violations most missed at 35 percent; the mix has a "far higher number of malicious requests" than real work; 60-second timer.
 
-**[166]** Wauters, Alex (ScaleX). "Humans missed 1 in 3 threats approving AI agent commands across 40,000 plays." *ScaleX blog*, 2026-08-07. Accessed 2026-11-28.
+**[166]** Wauters, Alex (ScaleX). "Humans missed 1 in 3 threats approving AI agent commands across 40,000 plays." *ScaleX blog*, 2026-08-05. Accessed 2026-11-28.
 <https://scalex.dev/blog/ai-agent-permissions-stats/>
 **Tier:** 3
 **Found by:** direct
@@ -943,13 +943,13 @@ Data extracted: Primary for [165]: "The average player missed 1 in 3 threats (me
 **Found by:** brave, yahoo
 Data extracted: 203 developers; "61% of developers who carefully reviewed most or all generated code still often approved at least one type of agent action without close review"; developers want agents that are "bounded, observable, or reversible".
 
-**[168]** Dhanorkar; Passi; Vorvoreanu. "How developers review agent-generated code." *arXiv 2606.05391*, 2026. Accessed 2026-11-28.
+**[168]** Dhanorkar; Passi; Vorvoreanu. "How developers review agent-generated code" (descriptive label; the title is not in the fetched text). *arXiv 2606.05391*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/html/2606.05391>
 **Tier:** 2
 **Found by:** brave
 Data extracted: 17 developer interviews; "Heuristic #2. Passing test results guarantee the correctness of agent-generated code"; "skimming becomes the main information processing mechanism".
 
-**[169]** Mitchell; Ghosh; Passi. "Human oversight of AI agents (position paper)." *arXiv 2608.23642 (v3)*, 2026. Accessed 2026-11-28.
+**[169]** Mitchell; Ghosh; Passi. "Human oversight of AI agents, position paper" (descriptive label; the title is not in the fetched text). *arXiv 2608.23642 (v3)*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/html/2608.23642v3>
 **Tier:** 2
 **Found by:** brave
@@ -961,13 +961,13 @@ Data extracted: Current agent designs "contribute to its degradation" (of oversi
 **Found by:** brave
 Data extracted: Whether to ask "depends on more than its own uncertainty"; on 864 synthetic cases a pairwise coordination policy cut cost "by an average of 18–31%" vs standard rules.
 
-**[171]** Gulati et al. (PwC). "Clarification timing for coding agents." *arXiv 2605.07937 (v1)*, 2026. Accessed 2026-11-28.
+**[171]** Gulati et al. (PwC). "Ask Early, Ask Late, Ask Right: When Does Clarification Timing Matter for Long-Horizon Agents?" *arXiv 2605.07937 (v1)*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/html/2605.07937v1>
 **Tier:** 2
 **Found by:** brave
-Data extracted: "goal clarification loses nearly all value after 10% of execution … input clarification retains value through roughly 50%"; "Deferring any clarification type past mid-trajectory degrades performance below never asking at all"; no model asks within the optimal window; 52% of sessions over-ask.
+Data extracted: "goal clarification loses nearly all value after 10% of execution … input clarification retains value through roughly 50%"; "Deferring any clarification type past mid-trajectory degrades performance below never asking at all"; no model asks within the optimal window; ask rates differ by model (GPT-5.2 asked in 52% of its sessions, Claude Sonnet 4.5 in 23%, Gemini 3 Flash in 0%).
 
-**[172]** Microsoft Research. "ParallelPilot." *arXiv 2609.33113*, 2026. Accessed 2026-11-28.
+**[172]** Columbia University and Microsoft authors. "ParallelPilot." *arXiv 2609.33113*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/html/2609.33113>
 **Tier:** 2
 **Found by:** brave
@@ -977,7 +977,7 @@ Data extracted: 16 participants; throughput +63% on short tasks; supervised one 
 <https://www.nber.org/papers/w35275>
 **Tier:** 2
 **Found by:** yahoo
-Data extracted: For autonomous agents "the 240% cumulative effect falls to 80% for the number of projects, and to 30% for actual releases"; "human bottlenecks"; elasticity 0.23. Two authors disclose paid Microsoft consulting.
+Data extracted: Autonomous agents raise commits by 240% cumulatively; "the 240% cumulative effect falls to 80% for the number of projects, and to 30% for actual releases"; "human bottlenecks"; elasticity 0.23. Two authors disclose paid Microsoft consulting.
 
 **[174]** METR. "Uplift update." *METR blog*, 2026-02-24. Accessed 2026-11-28.
 <https://metr.org/blog/2026-02-24-uplift-update/>
@@ -985,7 +985,7 @@ Data extracted: For autonomous agents "the 240% cumulative effect falls to 80% f
 **Found by:** yahoo
 Data extracted: New experiment: "estimate a speedup of -18% with a confidence interval between -38% and +9%"; "30% to 50% of developers told us that they were choosing not to submit some tasks"; METR calls the data "an unreliable signal". Updates [87][88].
 
-**[175]** University of Namur. "AI slop pull requests in open source." *arXiv 2611.15159 (v1)*, 2026. Accessed 2026-11-28.
+**[175]** Raskin, Hugo et al. "Maintainer-identified AI slop pull requests in open source" (descriptive label; the title is not in the fetched text). *arXiv 2611.15159 (v1)*, 2026. Accessed 2026-11-28.
 <https://arxiv.org/html/2611.15159v1>
 **Tier:** 2
 **Found by:** brave, yahoo

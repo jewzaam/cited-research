@@ -56,7 +56,7 @@ Sibling topics already cover framework internals ([LangGraph](../../langgraph-ag
 - Scaffold choice moves scores as much as architecture does. Within-model scaffold ranges reach 29.8 points, against an 8.8-point spread across the top thirty SWE-bench entries; exact paired McNemar tests separate none of the 29 adjacent top-thirty Verified pairs [100]. The study is observational.
 - In one grid, harness variance is 7.80× model variance (18.48 vs 2.37 pp²), and changing the harness moves one model by 13.0 points [101]. It is a position paper.
 - Task-specific agents beat generalist scaffolds on SWE-bench Verified Mini in 11 of 12 comparisons, and higher reasoning effort reduced accuracy in the majority of runs [102].
-- "a system's effectiveness is not an inherent property of its scaffold but emerges from its synergy with the base LLM". An unresolved attempt uses "over 4 times more resources than a successful one", and Agentless leads resolution (48% with Qwen3-32B) at 83.1 API calls on average [103].
+- "a system's effectiveness is not an inherent property of its scaffold but emerges from its synergy with the base LLM". For one system (SWE-Agent with GPT-4o-mini), an unresolved attempt uses "over 4 times more resources than a successful one", and Agentless leads resolution (48% with Qwen3-32B) at 83.1 API calls on average [103].
 
 ## Where multi-agent systems fail (MAST)
 
