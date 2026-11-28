@@ -868,3 +868,11 @@ the path, summary, dimensions covered, and last revision date.
 - **Dimensions:** orchestration architecture, state and system of record, bounds and permissions, verification, human attention
 - **Last revised:** 2026-11-28
 - **Status:** Active
+
+## [Collimating Schmidt-Cassegrain Telescopes for Astrophotography: Methods, Star-Based Aberration Analysis and Related Optical Alignment Faults](research/sct-collimation-astrophotography/README.md)
+
+- **Path:** [research/sct-collimation-astrophotography/](research/sct-collimation-astrophotography/)
+- **Summary:** How to collimate an SCT (classic, EdgeHD/ACF aplanatic, RASA) for imaging, and how to tell miscollimation from other faults using ordinary subs. Users can only tilt the secondary (the RASA tilts its lens group); misalignment coma is field-constant and misalignment astigmatism grows with field and is near zero on axis (peer-reviewed, mostly for Cassegrain/RC telescopes), so a classic SCT shows a displaced sweet spot and an aplanatic one field-wide coma; tilt can cancel decenter, so "collimated" means zero on-axis coma. Procedure: set back focus first (EdgeHD 146.05 mm, 133.35 mm for the 8", ±0.5 mm per Celestron; looser figures elsewhere), collimate on a centred star from defocused to focused Airy pattern with the imaging train in place, then measure tilt and off-axis aberration (ASTAP, Siril, Hocus Focus) and rotate the camera to separate tilt from collimation. Includes a differential-diagnosis table for backfocus, sensor tilt, decentred sensor, corrector alignment, mirror flop, field curvature, tracking and seeing. 82 citations (11 peer-reviewed); practical rules are manufacturer and practitioner guidance; Cloudy Nights was not fetchable. Engines: Brave API, Yahoo (Bing index) and scholarly APIs (Marginalia rate-limited). Audit: 68 of 82 verified on first pass, all partial and inaccurate items resolved and re-checked.
+- **Dimensions:** collimation methods (visual to electronic, mechanics, design differences), aberration theory of miscollimation, detection from image samples, identification and correction, confounding faults and differential diagnosis
+- **Last revised:** 2026-11-28
+- **Status:** Active
