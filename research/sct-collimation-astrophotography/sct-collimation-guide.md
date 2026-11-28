@@ -148,8 +148,10 @@ or pinched optics flip or rotate [47].
 
 For SCT and EdgeHD secondaries, the screw is located with a finger shadow on the narrowest
 part of the rings (between two screws, Celestron picks the one further from the finger) [1],
-[13]; the screw turn should move the star toward the bright or "fat" side [16], [13], then
-the star is re-centred [1]. The RASA rule is worded the other way
+[13]; Starizona states that the correct screw turn moves the star "toward the fat part of the
+donut" [16]; this document reads Meade's and Celestron's numbered steps as the same rule
+(inference; Celestron's EdgeHD introduction reads against it [3]), then the star is
+re-centred [1]. The RASA rule is worded the other way
 ("towards the thin side") [6]; the lens group moves instead of the secondary, but no source
 explains the reversal. CCDInspector and MetaGuide
 give the direction on screen [22], [24]. Iterate with small turns, re-centring each time; the
@@ -255,8 +257,8 @@ tilt before final collimation check on the camera) is the document's synthesis f
 group (1+4, 2, 3+5) with counter-perspective queries, coordinator-run searches, triage
 sub-agents, coordinator fetches, three analysis sub-agents plus one gap-fill agent, then
 writing, then two isolated audits (citation audit and consistency review). Counter-perspective
-handling: find and include. The plan and its approval gates were pre-approved for an
-unattended run; the coordinator decided scope questions and records them here.
+handling: find and include. The run was unattended; scope decisions
+the coordinator made are recorded below.
 
 **Search engine health (probe at the start of the run, 2026-11-28).**
 
@@ -281,7 +283,7 @@ APIs answered.
 |---|---|---|---|---|
 | Brave API | 58 (+2 probes = 60 metered requests, all answered first time) | 58 | 580 | 67 |
 | Yahoo (via ddgs) | 59 | 51 | 357 | 35 |
-| scholarly (OpenAlex/Crossref) | 14 | 14 | 258 | 5 (only source for [72], [73], [77], [80], [82]) |
+| scholarly (OpenAlex/Crossref) | 14 | 14 | 258 | 5 (for [72], [73], [77], [80], [82] the cited URL was returned only by scholarly) |
 | Marginalia | 6 (spaced) | 0 | 0 (HTTP 429 every call) | 0 |
 
 Cited sources returned by both Brave and Yahoo: 28; Brave only: 39; Yahoo only: 7

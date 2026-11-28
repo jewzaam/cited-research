@@ -44,9 +44,10 @@ No peer-reviewed study of SCT collimation itself was found.
 1. **Set back focus first** to the manufacturer value for your train, for example EdgeHD
    146.05 mm (133.35 mm for the 8") within ±0.5 mm per Celestron. Other sources give looser
    figures [4], [7], [27].
-2. **Collimate on a centred star after cool-down**, in small turns. The screw should move the
-   star toward the bright or "fat" side on an SCT, but "towards the thin side" on a RASA.
-   Finish on the focused Airy pattern [3], [16], [6], [48].
+2. **Collimate on a centred star after cool-down**, in small turns. On an SCT the correct
+   screw turn moves the star "toward the fat part of the donut" (Starizona) [16]; on a RASA
+   the manual says "towards the thin side" [6]. Finish on the focused Airy pattern [48].
+   Celestron's cool-down is about 45 minutes after a large temperature change [3].
 3. **Measure subs, not stacks**, with hundreds of stars: tilt %, off-axis aberration and
    eccentricity (below about 0.42 is "not perceptible to most people" per PixInsight
    documentation quoted on a forum; practitioners accept up to 0.6) [32], [33], [37], [39].
