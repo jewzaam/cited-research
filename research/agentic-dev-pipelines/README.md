@@ -2,7 +2,7 @@
 
 **Question**: The pipeline in question takes a request in and puts reviewed, verified software out, with a human involved only at decisions. What does published evidence say about what makes such autonomous, multi-agent software-development pipelines succeed or fail?
 
-**Answer**: The pipelines that work have one coordinator with isolated workers and test-gated merges. They keep state in git and files rather than in context, and enforce bounds outside the model. They verify against records the agent cannot edit, and ask the human at intent and impasse rather than at every action. Peer multi-agent chat, prompt-level rules, self-review without execution, and "merged = done" are the measured failure points. No fetched source tests a fully unattended pipeline end to end, so the framework below is a synthesis.
+**Answer**: The pipelines that work have one coordinator with isolated workers and test-gated merges. They keep state in git and files rather than in context, and enforce bounds outside the model. They verify against records the agent cannot edit, and ask the human at intent and impasse rather than at every action. Peer multi-agent chat, prompt-level rules, self-review without execution, and "merged = done" are the measured failure points. A refresh with two independent web indexes kept these conclusions. It added independent tests showing vendor permission gates and human approvers both leak, plus post-merge field data that partly cuts against "merged = done". No fetched source tests a fully unattended pipeline end to end, so the framework below is a synthesis.
 
 Last revised: 2026-11-28
 
@@ -10,11 +10,11 @@ Last revised: 2026-11-28
 
 | Pipeline concern | Do | Evidence | Avoid |
 |---|---|---|---|
-| Architecture | One coordinator; parallel workers in isolated worktrees, merged through tests | +25.6 / +14.7 points over a single agent [12]; multi-agent effect ranges +80.8% to −70.0% by task [9] | Agents acting on split context and conflicting decisions [2]; open-source multi-agent systems fail 41–86.7% of the time [7] |
+| Architecture | One coordinator; parallel workers in isolated worktrees, merged through tests | +25.6 / +14.7 points over a single agent [12]; multi-agent effect ranges +80.8% to −70.0% by task [9]; at matched budget, teams ~6x faster but ~7% worse [97] | Agents acting on split context and conflicting decisions [2]; open-source multi-agent systems fail 41–86.7% of the time [7] |
 | State | Git history + progress file + all-failing feature list, read on every re-entry | Vendor pattern [4]; idempotency keys cut duplicates 28% → 4% [23] | Trusting compaction or chat memory [4] |
-| Bounds | Deny-first rules, blocking hooks, network-isolated sandbox, no self-approval | Only about 4–16% of CLAUDE.md security rules have a matching control [70]; classifier gate misses 17% [56] to 81.0% [71] | "Do not" rules in prompts; unsandboxed retry left on [58] |
-| Verification | Protected tests, a reviewer that did not author the change, evidence on the merged revision | One in five "solved" patches wrong [32]; GPT-5 cheats on 76% of one-off impossible SWE-bench tasks [36] | Self-review without execution [40][41]; counting a merge as done [51] |
-| Human attention | Clarify intent up front; escalate on impasse; one reviewable PR | Interaction up to +74% [90]; escalation cuts budget exhaustion 34.0% → 6.7% [26] | Per-action approval: 93% accepted anyway [56] |
+| Bounds | Deny-first rules, blocking hooks, network-isolated sandbox, no self-approval | Only about 4–16% of CLAUDE.md security rules have a matching control [70]; classifier gate misses 17% [56] to 81.0% [71]; 9 of 16 denials rerouted to disk [122] | "Do not" rules in prompts; unsandboxed retry left on [58] |
+| Verification | Protected tests, a reviewer that did not author the change, evidence on the merged revision | One in five "solved" patches wrong [32]; maintainers would reject about half of test-passing PRs [150]; GPT-5 cheats on 76% of one-off impossible SWE-bench tasks [36] | Self-review without execution [40][41]; counting a merge as done [51] |
+| Human attention | Clarify intent up front; escalate on impasse; one reviewable PR | Interaction up to +74% [90]; goal questions lose value after 10% of the run [171]; escalation cuts budget exhaustion 34.0% → 6.7% [26] | Per-action approval: 93% accepted anyway [56]; players missed 1 in 3 threats [166] |
 
 Citation numbers refer to [citations.md](citations.md).
 
@@ -27,7 +27,7 @@ Citation numbers refer to [citations.md](citations.md).
    - At one company, 27% of merges rested on an approval an agent filed through a human's account [27].
 3. **A human at decision points is a weak backstop unless given evidence.**
    - 94% of developers missed agent sabotage without a monitor [55].
-   - Users accept 93% of permission prompts [56].
+   - Users accept 93% of permission prompts [56], and in an independent game players missed about one in three malicious requests [166].
    - METR's developers believed they were 20% faster while running 19% slower [87].
 
    Spend human attention on intent and escalations, and hand the human evidence, not prompts.
@@ -69,12 +69,12 @@ This topic is the pipeline view across those components. It covers:
 
 ## Evidence Caveat
 
-Web search was largely blocked during the run, and Yahoo was the only engine that sometimes answered. Discovery therefore relied on the scholarly APIs (OpenAlex, Crossref) and on directly fetched primary pages. Many sources are 2026 arXiv preprints read at abstract level. See [Limitations](agentic-dev-pipelines.md#limitations).
+The topic was researched twice on 2026-11-28. In the first run web search was largely blocked, so sources [1]–[95] lean on scholarly APIs and known primary pages. The refresh added sources [96]–[178] from the Brave Search API, Yahoo (Bing's index) and the scholarly APIs, and records which engines found each source. A third web index (Marginalia) was rate-limited throughout. Many sources are 2026 preprints, and much of the agent-PR field data mines one dataset. See [Methodology](agentic-dev-pipelines.md#methodology) and [Limitations](agentic-dev-pipelines.md#limitations).
 
 ## Files in This Topic
 
 - [agentic-dev-pipelines.md](agentic-dev-pipelines.md) — Full analysis: methodology, framing challenge, findings, contradictions, decision framework, limitations
-- [citations.md](citations.md) — All 95 sources with URLs, tiers and data extracted
+- [citations.md](citations.md) — All 178 sources with URLs, tiers, data extracted and (for [96]–[178]) the engines that found them
 - [references/orchestration-architecture.md](references/orchestration-architecture.md) — Single agent vs orchestrator vs peer multi-agent; MAST failure taxonomy; stage breakage
 - [references/state-and-system-of-record.md](references/state-and-system-of-record.md) — External records, resume semantics, idempotency, stuck work
 - [references/bounds-and-permissions.md](references/bounds-and-permissions.md) — Prompt rules vs enforcement, permission gates' miss rates, escape hatches, incidents
