@@ -23,7 +23,7 @@ numbers.
 | "By far the dominant aberration resulting from the first two forms of misalignment is axial (independent of the field height) coma"; "induced aberration is proportional to the linear misalignment" | REF | [65] |
 | Lateral-misalignment coma "is of even magnitude across the field, including field center" | REF | [67] |
 
-Schechter and Levinson's Eq. 1, transcribed from the rendered arXiv HTML [71]:
+Schechter and Levinson's Eq. 1, notation normalised from the LaTeX in the arXiv HTML v2 [71]:
 
 ```text
 G^{coma} = G^{coma}_{Seidel} σ ρ^3 cos(φ-θ)
@@ -81,10 +81,10 @@ by tilting the secondary in "an aplanatic SCT". Both are reported; neither was r
 | After coma is removed, the miscollimation astigmatism "is linear with field angle"; "Because astigmatism is nearly zero on-axis even in a misaligned system, it is necessary to make measurements off-axis." | PR | [70] |
 | Eq. 2 misalignment astigmatism terms vary as field radius times decenter or tilt; "The nodes are simply field positions where the symmetric Seidel and asymmetric misalignment patterns have cancelled." | PR | [71] |
 | RC telescopes aligned for zero on-axis coma alone can keep "formidable misalignments" seen as astigmatism with binodal field dependence | PR | [72] |
-| Removing on-axis coma leaves one astigmatic node at field centre, "exactly true for Cassegrain or Gregorian telescopes"; "non-zero astigmatism measured at the field-center directly reveals astigmatic mirror figure errors" | PR (thesis) | [73] |
+| Removing on-axis coma leaves one astigmatic node at field centre, "exactly true for Cassegrain or Gregorian telescopes", and approximately true for Ritchey-Chrétien (or aplanatic Gregorian) telescopes; "non-zero astigmatism measured at the field-center directly reveals astigmatic mirror figure errors" | PR (thesis) | [73] |
 | Figure error keeps the node midpoint at the centre; secondary misalignment keeps one node near the centre and moves the other | PR (summary) | [75] |
 
-Eq. 2 of [71], as rendered:
+Eq. 2 of [71], notation normalised from the LaTeX in the arXiv HTML v2:
 
 ```text
 G^{astig} = G^{astig}_{sym} σ^2 ρ^2 cos 2(φ-θ)
@@ -109,8 +109,10 @@ source applies the binodal results to a corrector-stop SCT.
   own coma 0.25° off axis [66].
 - An aplanatic SCT with an aspheric secondary is about three times more sensitive to decenter
   [66]. The EdgeHD keeps spherical mirrors and adds lenses, so this figure does not describe
-  it directly [4].
+  it directly [4]. Because the EdgeHD secondary is spherical [4], the tilt-decenter degeneracy of a spherical secondary [78] would apply to it (inference).
 - RMS = P-V / sqrt(32) for primary coma [66].
+- For scale only (not an SCT): an aplanatic Gregorian 300 mm f/3/12 tolerates about 0.3 mm
+  decenter and 0.1° tilt at 0.80 Strehl [68].
 
 Legault expresses the tolerance in image terms: the mildest misalignment he shows equals "a
 spherical aberration of l /7" in contrast loss and is "the limit of acceptable misalignement
@@ -133,13 +135,14 @@ accept [49].
   astigmatism, c coma). The astigmatism term scales with defocus and changes sign through
   focus; the coma term does not. The derivation assumes uniform pupil illumination, which an
   obstructed SCT pupil violates. "coma does move the centroid of the PSF." [79]
-- **Measured precision (survey telescope).** McLeod fitted defocused-image shapes at off-axis
-  points and set secondary tilt "to within an error of 0.04 degrees" in "10-15 minutes" [70].
+- **Simulated precision (survey telescope).** McLeod fits defocused-image shapes at off-axis
+  points; his simulations give a tilt error of "0.04 degrees", and the procedure takes
+  "10-15 minutes" [70].
 - **Donut wavefront fitting.** Tokovinin and Heathcote fit Zernike terms to a single
   defocused image; sign recovery needs to know "if the donut is intra‐ or extrafocal";
-  accuracy "can reach 25 nm, or λ/25" [80]. Curvature sensing uses the intra/extra-focal
-  brightness difference, which "is proportional to the Laplacian, or curvature, of the
-  wavefront" [81]. These are professional methods; SkyWave [25] is the amateur product of
+  rms accuracy "can reach 25 nm, or λ/25" [80]. Curvature sensing uses intra- and
+  extra-focal images; the derivative of the local image brightness "is proportional to the
+  Laplacian, or curvature, of the wavefront" [81]. These are professional methods; SkyWave [25] is the amateur product of
   this kind found.
 
 ## 8. Degeneracies relevant to diagnosis
@@ -148,7 +151,8 @@ accept [49].
   [71]. McLeod also warns that the focal surface can be tilted "by means other than a
   misaligned secondary" [70].
 - "the secondary mirror tilt can be degenerate with primary mirror astigmatism if an
-  insufficient number of sensors are used" (Rubin, a three-mirror system) [82].
+  insufficient number of sensors are used", reported for VISTA by Sutherland et al. (2015) and
+  cited in the Rubin active-optics paper [82].
 
 ## Gaps and Limitations
 

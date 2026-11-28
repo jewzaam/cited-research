@@ -11,14 +11,16 @@ Last revised: 2026-11-28
 
 ## Summary
 
-On an SCT the user can only tilt the secondary mirror; the corrector is factory-set and the
-RASA has no secondary at all [1], [3], [6]. Secondary tilt and decenter add coma that is
+On an SCT the user can only tilt the secondary mirror and the corrector is factory-set [1],
+[3]; on the RASA the primary and corrector are fixed and only the lens group tilts [6]. Secondary tilt and decenter add coma that is
 constant over the field, while misalignment astigmatism grows with field angle and is nearly
 zero on axis [70], [71]. A classic SCT therefore shows a displaced sweet spot, and an
-aplanatic one (EdgeHD, ACF) shows one-sided coma across the field [66], [15]. Because tilt
+aplanatic one (EdgeHD, ACF) shows coma spread evenly across the field [66]; with a coma
+corrector, stars are elongated on one side and round on the other [15]. Because tilt
 can cancel decenter, "collimated" means zero on-axis coma, not perfectly aligned optics [66],
-[70]. The reliable route is a centred-star sequence (defocused, then lightly defocused, then
-the focused Airy pattern) with the imaging train in place [1], [48], [24]. Check it on the
+[70], [77] (shown for Cassegrain geometry; the one source on aplanatic SCTs is
+inconsistent on this [66]). The reliable route is a centred-star sequence (defocused, then lightly defocused, then
+the focused Airy pattern) with the imaging train in place [1], [48], [58]. Check it on the
 camera with tilt and off-axis measurements from ordinary subs [32], [33], [35]. Then rule out
 the faults that look like miscollimation: backfocus, sensor tilt, mirror flop, field
 curvature, tracking and seeing [42], [44], [45], [55], [64]. The optics in this topic are
@@ -29,9 +31,9 @@ No peer-reviewed study of SCT collimation itself was found.
 
 | What the subs show | Most likely | Quick test | Sources |
 |---|---|---|---|
-| One side comatic, opposite side round (corrected or aplanatic train) | Collimation | Centred defocused star not concentric | [15], [22] |
+| Elongated on one side, round on the other (SCT with a coma corrector) | Collimation | Centred defocused star not concentric | [15], [22] |
 | Asymmetry stays fixed to the tube when the camera is rotated | Collimation | Rotate the camera and re-measure | [55] |
-| Asymmetry rotates with the camera; one edge sharp at every focus | Sensor tilt | ASTAP/Siril tilt ≥20% / >10%; focus-plane fit | [55], [32], [33], [35] |
+| Asymmetry rotates with the camera; one edge sharp at every focus | Sensor tilt | ASTAP tilt ≥20% (Siril: >10%); focus-plane fit | [55], [32], [33], [35] |
 | All corners equally bad | Backfocus or field curvature | Focus centre, then a corner | [42], [4] |
 | Changes with pointing or across the meridian | Mirror flop | Zenith vs 35° east/west | [64], [10] |
 | Same-direction elongation everywhere, worse in long subs | Tracking or guiding | Short vs long sub | [45], [56] |
@@ -46,11 +48,12 @@ No peer-reviewed study of SCT collimation itself was found.
    star toward the bright or "fat" side on an SCT, but "towards the thin side" on a RASA.
    Finish on the focused Airy pattern [3], [16], [6], [48].
 3. **Measure subs, not stacks**, with hundreds of stars: tilt %, off-axis aberration and
-   eccentricity (below about 0.42 is not visible) [32], [33], [37].
-4. **Rotate the camera if the corners differ.** Fix spacing before tilt and tilt before
-   re-touching collimation [44], [55].
+   eccentricity (below about 0.42 is "not perceptible to most people" per PixInsight
+   documentation quoted on a forum; practitioners accept up to 0.6) [32], [33], [37], [39].
+4. **Rotate the camera if the corners differ.** Fix spacing before tilt [44]; this document's
+   synthesis is to fix tilt before re-touching collimation [55].
 5. **Leave it alone when in doubt.** Celestron warns that adjusting can make it worse, and
-   SCTs often hold collimation for months [1], [59].
+   SCTs "may hold this collimation for months or years" [1], [59].
 
 ## Related topics
 

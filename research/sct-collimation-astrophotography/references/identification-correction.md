@@ -14,7 +14,7 @@ is given with its frame of reference.
 |---|---|---|
 | Rotate a finger round the tube until its shadow is closest to the narrowest part of the rings; between two screws, adjust the one further from the finger; "Very slightly tighten" and loosen instead if it gets worse | Celestron SCT/EdgeHD, defocused | [1] |
 | Finger on the thinnest part; slew the defocused star toward the edge in the same direction as the shadow offset; if the star "flies out of the eyepiece field", the screw is turning the wrong way | Meade ACF, defocused | [13] |
-| Tighten the screw(s) "that move the star across the field toward the direction of the skewed light" | Celestron EdgeHD, defocused | [3] |
+| Tighten the screw(s) "that move the star across the field toward the direction of the skewed light" (introduction); the numbered steps then slew toward the skew and turn the screw that brings the star back toward the centre | Celestron EdgeHD, defocused | [3] |
 | "turning a screw the correct direction will cause the entire star image to move toward the fat part of the donut"; try tightening first | Starizona, SCT | [16] |
 | Move the disc to the field edge on the shadow-near side, then bring it back with a screw | Morison, camera + overlay | [30] |
 | "With an SCT, you typically want to move the star in the direction of the flare itself" | MetaGuide, focused star | [24] |
@@ -23,9 +23,11 @@ is given with its frame of reference.
 | With a diagonal, the left and right screws act reversed | Moreno, visual with diagonal | [49] |
 | Lookup charts labelled with screw and CW/CCW | asterism.org, Walters (images) | [51], [52] |
 
-This document reads the SCT rules ([3], [13], [16], [30]) as one rule in different words
-(inference, not stated by any single source): the screw moves the star toward the bright,
-skewed or "fat" side of the donut, and the star is then re-centred. Meade reaches the same
+This document reads the SCT rules ([13], [16], [30], and the numbered steps of [3]) as one
+rule in different words (inference, not stated by any single source): the screw moves the
+star toward the bright or "fat" side of the donut, and the star is then re-centred. The
+introductory sentence of [3] ("toward the direction of the skewed light") reads against its
+own numbered steps. Meade reaches the same
 end by slewing toward the shadow side first and letting the screw bring the star back [13]. The RASA rule ("towards the
 thin side") adjusts a different element; no fetched source explains the reversal, so each rule
 should be used only with its own design.
@@ -38,14 +40,14 @@ should be used only with its own design.
 | 1/6 to 1/8 turn; "Usually a tenth of a turn is enough to notice a change" | [2], [3] |
 | About 1/8 turn to start | [16]; field check steps "no more than 1/8 of a turn" [15] |
 | 1/16 turn | [52] |
-| "1/12 of a turn or so", then "A 20th of a turn for each AT THE MOST" | [49] |
+| "1/12 of a turn or so"; "A 20th of a turn for each AT THE MOST" for the two other screws when the top screw is moved | [49] |
 | Final steps "1/32 range or smaller" | [64] (forum) |
 | Fig. A to fig. B "less than 1/20 th of a turn" on an SCT | [48] |
 
 ## Iteration loop (synthesised from [1], [3], [13], [16], [22], [48])
 
 1. Let the tube reach equilibrium (Celestron: 45 minutes) [3].
-2. Centre a star at moderate power, defocus, find the screw, make one small turn [1], [16].
+2. Centre a star at high power (Celestron: the highest usable; Starizona: 200-300x), defocus, find the screw, make one small turn [1], [16].
 3. Re-centre the star after every adjustment [1], [64]; CCDInspector asks for a re-centre
    if the star drifts more than about 20 px [22].
 4. Repeat; the error can move to a new axis, which needs a different screw [13].
@@ -69,8 +71,8 @@ should be used only with its own design.
 | Advice | Source |
 |---|---|
 | "TIGHT is better" | [49] |
-| "*Gentle* finger tight" | [60] (Hamlett) |
-| "snug is plenty tight" (after cracking a plastic cell) | [60] (Williams) |
+| "*Gentle* finger tight" | [61] (Hamlett) |
+| "snug is plenty tight" (after cracking a plastic cell) | [61] (Williams) |
 | Keep each knob finger tight for tension | [20] |
 | Stock screws preferred to aftermarket thumbscrews | [16] |
 | Replace stock screws with knob-headed screws | [18] |

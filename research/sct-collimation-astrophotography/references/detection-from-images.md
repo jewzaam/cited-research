@@ -82,7 +82,7 @@ tilt.
 
 ## Limits and tool disagreement
 
-- HFR/HFD "are not perfect proxies" for tilt: a well-focused eccentric star can have a lower
+- "neither HFR and HFD are perfect proxies" for tilt: a well-focused eccentric star can have a lower
   HFD than a round larger one [44].
 - Spacing error inflates measured tilt; the author's tilt reading shrank when he changed only
   spacing [44].
