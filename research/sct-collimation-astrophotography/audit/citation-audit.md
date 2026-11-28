@@ -9,6 +9,9 @@ isolated audit agents with no research context split the work ([1]-[41] and [42]
 read only the deliverable files and the fetched pages. Citations [52] and [64] were graded
 against their archived (Wayback) copies because the direct fetch was refused.
 
+**Note on this file.** The audit agents returned their reports inline; this file is the
+coordinator's merge of those reports. The Grade Ledger records the first-pass grades.
+
 ## Summary
 
 | Grade | Count |

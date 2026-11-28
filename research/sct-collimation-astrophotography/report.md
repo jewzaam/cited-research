@@ -11,8 +11,8 @@ cited-research run report — sct-collimation-astrophotography
 ============================================================
 
 AGENTS
-  dispatched 13, completed 13, lost 0 (0% signal loss)
-    ok             13  (100%)
+  dispatched 14, completed 14, lost 0 (0% signal loss)
+    ok             14  (100%)
 
 SEARCH
   145 queries, 1239 results, 9 engines used

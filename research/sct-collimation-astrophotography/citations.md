@@ -94,7 +94,7 @@ Defocus until the ring "fills about 10% of the eyepiece field-diameter"; slew th
 **Tier:** 2
 Adjustments "usually requiring only one-half" turn or less. Read through a manual-hosting site.
 
-**[15]** Starizona. "SCT Corrector IV" manual (via artcentrics.com), 2024.
+**[15]** Starizona. "SCT Corrector IV" manual (via artcentrics.com; upload path dated 2024-10, no date on the page).
 <https://artcentrics.com/wp-content/uploads/2024/10/Starizona-SCT-Corrector-IV-Manual.pdf>
 **Tier:** 2
 Back focus 90.3 mm, "critical"; "will not work with coma-free designs like the Celestron Edge HD or Meade ACF"; field collimation check with "short (5-10 second)" exposures at the edges and corners; stars "elongated on one side of the image" mean adjust; steps "no more than 1/8 of a turn".
@@ -114,7 +114,7 @@ Back focus 90.3 mm, "critical"; "will not work with coma-free designs like the C
 **Tier:** 2 (vendor)
 Three-beam artificial "star" about 3 ft in front of the telescope; accuracy grows with distance; section "Possible Scenarios where the Laser Collimation Does Not Agree with Star Collimation" (co-alignment, mirror flop, non-square visual back); recommends knob-headed screws.
 
-**[19]** Glatter, Howie. "Laser Collimating Instructions" (Starlight Instruments), 2021.
+**[19]** Glatter, Howie. "Howie’s Laser Collimator Instructions" (Starlight Instruments PDF; upload path dated 2021-02, no date on the page).
 <https://www.starlightinstruments.com/wp-content/uploads/2021/02/Laser-Collimating-Instructions.pdf>
 **Tier:** 2
 SCT: "Only the angular alignment of the secondary is adjustable"; the best secondary setting may be tipped because tipping "can partially (but never perfectly) compensate"; final adjustment "with a star test"; note the beam impact position to return to it later.
@@ -176,7 +176,7 @@ Measures shadow-to-disk offset, says which screw to turn, "averages many frames 
 **Tier:** 3
 Overlay circles for disk and shadow; "move the stellar disk to the edgeof the field of view" then bring it back with a screw (source typo kept).
 
-**[31]** Weiller, S. "Collimation" (Al's Collimation Aid distribution page).
+**[31]** "Collimation" (sweiller.free.fr, the Al's Collimation Aid distribution page; no author shown).
 <http://sweiller.free.fr/collimation.html>
 **Tier:** 3
 Inside the Airy disc use "about 5 x diameter of" the instrument in mm; frame selection because few webcam frames are sharp.
@@ -280,7 +280,7 @@ Final stage with small defocus ("about 4 to 6 wavelengths"); steps "1/12 of a tu
 **Tier:** 3
 "There is no accepted ‘standard’ daytime collimation routine for an SCT"; the on-focus Airy ring star test "will always be necessary for peak performance".
 
-**[51]** Astronomical League / asterism.org. "Collimation guide for Schmidt-Cassegrain telescopes" (repost of an older personal page).
+**[51]** asterism.org. "Collimation guide for Schmidt-Cassegrain telescopes" (repost of an older personal page; no author shown).
 <https://asterism.org/resources/collimation-guide-for-schmidt-cassegrain-telescopes/>
 **Tier:** 3
 Pattern-to-screw lookup charts (images); "turn the indicated collimation screw a very small amount in the direction shown"; avoid very bright stars (magnitude 2-3).
@@ -354,27 +354,27 @@ Zenith-then-35°-east/west test for flop; an off-centre defocused star "will not
 
 ## Optics references
 
-**[65]** Sacek, Vladimir. "Two-mirror telescopes: miscollimation, close focusing" (telescope-optics.net).
+**[65]** telescope-optics.net (no author shown on the fetched page). "Two-mirror telescopes: miscollimation, close focusing".
 <https://www.telescope-optics.net/two-mirror2.htm>
 **Tier:** 3
 Dominant misalignment aberration is "axial (independent of the field height) coma"; aberration "proportional to the linear misalignment"; zero-coma condition "τ =-∆[1-(m-1)K 2 /(m+1)]/R 2"; "the secondary magnification m= ρ /( ρ -k)"; tilt coma independent of secondary conic. Tilt and decenter P-V equations are images not present in the fetched text.
 
-**[66]** Sacek, Vladimir. "Schmidt-Cassegrain off-axis aberrations" (telescope-optics.net).
+**[66]** telescope-optics.net (no author shown on the fetched page). "Schmidt-Cassegrain off-axis aberrations".
 <https://www.telescope-optics.net/SCT_off_axis_aberrations.htm>
 **Tier:** 3
 Design coma "W c = 2c s α d 3 /3 (115)" and astigmatism "W a = a s α 2 d 2 (117)" (flattened scripts); "0.1° secondary tilt would induce over 0.7 waves of coma"; in a spherical SCT the best point "shifts off center, in the direction where the misalignment coma is subtracted"; in an aplanatic SCT misalignment gives "coma evenly distributed across the field"; 1° tilt offset by 4.26 mm decenter, so "even grossly misaligned SCT can act as well collimated"; aspheric-secondary aplanatic SCT ~3x more sensitive to decenter; "Petzval field curvature ... is not affected by the corrector".
 
-**[67]** Sacek, Vladimir. "Coma" (telescope-optics.net).
+**[67]** telescope-optics.net (no author shown on the fetched page). "Coma".
 <https://www.telescope-optics.net/coma.htm>
 **Tier:** 3
 Lateral-misalignment coma "is of even magnitude across the field, including field center"; ~80% of rays in the sagittal part of the coma blur.
 
-**[68]** Sacek, Vladimir. "Classical and aplanatic two-mirror telescopes" (telescope-optics.net).
+**[68]** telescope-optics.net (no author shown on the fetched page). "Classical and aplanatic two-mirror telescopes".
 <https://www.telescope-optics.net/classical_and_aplanatic.htm>
 **Tier:** 3
 Aplanatic Gregorian 300 mm f/3/12 tolerates ~0.3 mm decenter and 0.1° tilt at 0.80 Strehl (comparison only, not an SCT).
 
-**[69]** Sacek, Vladimir. "Star testing telescope" (telescope-optics.net).
+**[69]** telescope-optics.net (no author shown on the fetched page). "Star testing telescope".
 <https://www.telescope-optics.net/star_testing_telescope.htm>
 **Tier:** 3
 Coma "has identical patterns on either side of defocus"; at 0.95 Strehl one side of the first bright ring is noticeably brighter; astigmatic defocused patterns elongate perpendicular on opposite sides of focus; artificial star at ten focal lengths gives "about 1/4 wave P-V" overcorrection.

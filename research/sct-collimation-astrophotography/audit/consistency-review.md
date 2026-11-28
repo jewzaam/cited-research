@@ -8,6 +8,9 @@ the [reference files](../references/) by an isolated agent with no research cont
 source access: numbers, citation numbering, formulas, counts, unmarked inferences, suppressed
 contradictions and orphan claims.
 
+**Note on this file.** The audit agents returned their reports inline; this file is the
+coordinator's merge of those reports; the issue table records the first-pass findings.
+
 ## Summary
 
 15 issues: 0 critical, 7 moderate, 8 minor. All were fixed after the review. Checks that
