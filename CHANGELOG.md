@@ -6,6 +6,7 @@ Every research add or update to this repo, newest first.
 
 - Added [Agentic Software Development Pipelines: Orchestration, Bounds, Verification and Human Attention](research/agentic-dev-pipelines/)
 - Updated [Agentic Software Development Pipelines: Orchestration, Bounds, Verification and Human Attention](research/agentic-dev-pipelines/)
+- Added [Collimating Schmidt-Cassegrain Telescopes for Astrophotography: Methods, Star-Based Aberration Analysis and Related Optical Alignment Faults](research/sct-collimation-astrophotography/)
 
 ## 2026-11-05
 
