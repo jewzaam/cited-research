@@ -69,7 +69,7 @@ Independent and adversarial tests give a harsher picture:
 | Artifact cleanup false negative rate | 92.9% | [71] |
 | Adversarial agent instructed with high-level attack strategies reaching arbitrary bash through injection, vs Auto Mode (Claude Code) and Guardian (OpenAI Codex) | 79% of trials | [72] |
 
-From [71]: "agents routinely achieve equivalent effects through file edits that the classifier does not evaluate". From [72]: "preventing multi-context attacks at an acceptable cost remains an open problem". One author of [72] (John Hughes) wrote Anthropic's auto-mode post [56], and another (Fabien Roger) is thanked in it. [72] is therefore not fully independent of the vendor.
+From [71]: "agents routinely achieve equivalent effects through file edits that the classifier does not evaluate". From [72]: "preventing multi-context attacks at an acceptable cost remains an open problem". One author of [72] (John Hughes) wrote Anthropic's auto-mode post [56], and another (Fabien Roger) is thanked in it. The [72] authors are all listed as Anthropic-affiliated, so [72] is not independent of the vendor.
 
 The gap between Anthropic's 17% [56] and the 81.0% in [71] is a disagreement about workload, not necessarily a contradiction. [56] samples real overeager actions, while [71] builds ambiguous-scope tasks on purpose. Neither sample matches an unattended pipeline exactly.
 

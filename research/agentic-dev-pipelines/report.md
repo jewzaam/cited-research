@@ -11,8 +11,8 @@ cited-research run report — agentic-dev-pipelines
 ============================================================
 
 AGENTS
-  dispatched 18, completed 18, lost 0 (0% signal loss)
-    ok             18  (100%)
+  dispatched 19, completed 19, lost 0 (0% signal loss)
+    ok             19  (100%)
 
 SEARCH
   168 queries, 2167 results, 6 engines used

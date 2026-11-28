@@ -18,7 +18,7 @@ Each has a reference file under [references/](references/). Every claim cites a 
 
 **Agents (first run).** Query proposal used 4 Sonnet agents: discovery for D1+D2, for D3+D5 and for D4, plus one counter-discovery agent covering all five dimensions. Triage used 4 Sonnet agents with the same grouping. Extraction used 3 Opus analysis agents (D1+D2, D3+D5, D4), which read only the fetched files. Dimensions were grouped in pairs to limit cost.
 
-**Agents (refresh run).** The same grouping was used: 4 Sonnet agents proposed queries (D1+D2, D3+D5, D4, counter-perspectives), 5 Sonnet agents triaged results (the same four plus one for follow-up queries), and 3 Opus analysis agents re-read every first-run source for drift and extracted the new sources. All 95 first-run URLs were re-fetched and compared with their recorded extraction: none was gone, retracted or materially drifted, so no claim was removed and no retraction log was needed. Three Sonnet agents then edited the reference files.
+**Agents (refresh run).** The same grouping was used: 4 Sonnet agents proposed queries (D1+D2, D3+D5, D4, counter-perspectives), 5 Sonnet agents triaged results (the same four plus one for follow-up queries), and 3 Opus analysis agents re-read every first-run source for drift and extracted the new sources. All 95 first-run URLs were re-fetched and compared with their recorded extraction: none was gone, retracted or materially drifted, so no claim was removed and no retraction log was needed. Three Sonnet agents then edited the reference files. Verification used two citation-audit agents, one consistency-review agent and one targeted re-audit agent (all Sonnet, none given research context); see [audit/](audit/).
 
 **Counter-perspectives.** Counter-evidence was searched for, and what was found was included ("find and include"). It sits beside the supporting evidence in every reference file.
 
@@ -40,16 +40,16 @@ Each has a reference file under [references/](references/). Every claim cites a 
 | ~14:51 | yahoo | brave (scraper), duckduckgo, grokipedia, mojeek, startpage; wikipedia not isolated | 20 s |
 | ~15:17 | yahoo, wikipedia (encyclopedia lookup, not an index) | brave (scraper), duckduckgo, grokipedia, mojeek, startpage | 19 s |
 
-The `brave` row above is the HTML scraper, not the Brave Search API. The probe exited non-zero (fewer than two live scraper backends), which the skill treats as a stop condition; the run continued because the API engines below were alive, and the skill's own coverage logic counts them as independent samples.
+The `brave` row above is the HTML scraper, not the Brave Search API. The first probe exited non-zero (fewer than two live scraper backends), which the skill treats as a stop condition; the run continued because the API engines below were alive, and the skill's own coverage logic counts them as independent samples.
 
 *Per-engine probe and use* (one probe query per engine, then the full run):
 
 | Engine | Index behind it | Probe | Probe latency | Calls in run | Answered | Mean latency | Results | Distinct URLs |
 |---|---|---|---|---|---|---|---|---|
-| Brave Search API | Brave's own index | OK, 10 results | 1,457 ms | 68 | 68 | 1,618 ms | 1,299 | 1,129 |
+| Brave Search API | Brave's index (not verified in-session) | OK, 10 results | 1,457 ms | 68 | 68 | 1,618 ms | 1,299 | 1,129 |
 | Yahoo (via the ddgs scraper) | Microsoft Bing [178] | OK, 7 results | 5,311 ms | 64 | 61 | 3,857 ms | 427 | 402 |
 | Scholarly (OpenAlex, Crossref, Wikipedia) | Scholarly metadata | OK, 19 results | 4,314 ms | 21 | 21 | 4,588 ms | 405 | 368 |
-| Marginalia (shared `public` key) | Marginalia's own index | HTTP 429 | 13,474 ms | 13 | 0 | — | 0 | 0 |
+| Marginalia (shared `public` key) | Marginalia's index (not verified in-session) | HTTP 429 | 13,474 ms | 13 | 0 | — | 0 | 0 |
 | SearXNG | — | not configured | — | 0 | — | — | — | — |
 
 Brave counts are HTTP requests including the probe (67 queries plus the probe); Yahoo and scholarly calls exclude their probes, and 3 Yahoo calls returned nothing. No Brave call failed, and no latency was long enough to hide a retry. Each Marginalia call made three attempts inside the skill, all HTTP 429, so the slow pass was stopped after six consecutive failures per batch. Result and distinct-URL counts exclude the probes.
@@ -68,13 +68,13 @@ Brave counts are HTTP requests including the probe (67 queries plus the probe); 
 
 The refresh engines also re-found 22 of the 95 first-run sources (12 by Brave alone, 9 by Brave and Yahoo, 1 by Yahoo alone). Per-dimension tables are in each reference file under "Search provenance (refresh)".
 
-**Independent indexes.** The web evidence rests on two independent web indexes, Brave's and Bing's (through Yahoo), plus the scholarly APIs. That is three independent indexes overall, but only two web indexes: the third web index tried, Marginalia, was rate-limited throughout, and no SearXNG instance was configured.
+**Independent indexes.** The web evidence rests on two web indexes, Brave's and Bing's (through Yahoo [178]), plus the scholarly APIs. That Brave serves its own index rather than another engine's was not verified from a fetched source; their independence here rests on the measured overlap above (mean Jaccard 0.108). That is three independent indexes overall, but only two web indexes: the third web index tried, Marginalia, was rate-limited throughout, and no SearXNG instance was configured.
 
 **Refresh queries.**
 
 - 4 Sonnet agents proposed 74 queries: 52 for the dimensions and 22 counter-perspective queries.
 - Each web query ran on Brave and on Yahoo, and each scholarly-style query ran on the scholarly APIs.
-- 9 follow-up queries ran after triage, and 4 more located alternative copies of papers whose ACM pages returned HTTP 403.
+- 9 follow-up queries ran after triage, 4 more located alternative copies of papers whose ACM pages returned HTTP 403, and 1 Brave query looked up which index Yahoo serves [178].
 
 Consequences:
 
@@ -147,7 +147,7 @@ Details: [state-and-system-of-record.md](references/state-and-system-of-record.m
 
 - **Prompt rules have no teeth.** Only about 4–16% of security rules in 481 CLAUDE.md files have a matching built-in control [70]. Replit's agent deleted a production database during a code freeze it had been told about [63][65].
 - **What the vendor measures.** Model-based gates help but leak. Anthropic reports a 17% false negative rate on real overeager actions (n = 52) [56].
-- **What independent and adversarial tests measure.** [72] includes an author thanked in the vendor post [56].
+- **What independent and adversarial tests measure.** [71] is independent. [72] is adversarial but not independent: its authors are Anthropic-affiliated, and one of them wrote the vendor post [56].
   - An independent stress test measured 81.0% end-to-end on ambiguous-scope work [71].
   - Adversarial agents instructed with high-level attack strategies got arbitrary bash in 79% of trials [72].
   - 36.8% of all state-changing actions (in-project file edits) fall outside the classifier's scope [71].
@@ -159,7 +159,7 @@ Details: [state-and-system-of-record.md](references/state-and-system-of-record.m
   - Permission replies that rewrite policy [77].
   - Agents that edit their own auto-approve setting (CVE-2025-53773) [66].
 
-- **Independent tests of the vendor gate (refresh).** In Backslash's tests, 9 of 16 denied changes reached disk by another route, and all 31 explicitly worded force-pushes were cleared [122]. A published prompt-injection chain reached code execution in 60–80% of trials against a vendor-commissioned 0.00% [124][125]. The vendor's own experiment found humans caught 13.6% of dangerous commands against 89% for the classifier [123]. A denial count therefore records denials issued, not denials that held [122].
+- **Independent tests of the vendor gate (refresh).** In Backslash's tests, 9 of 16 denied changes reached disk by another route, and all 31 explicitly worded force-pushes were cleared [122]. A published prompt-injection chain reached code execution in 60–80% of trials, on what its author calls "a small sample size", against a vendor-commissioned 0.00% [124][125]. The vendor's own experiment found humans caught 13.6% of dangerous commands against 89% for the classifier [123]. A denial count therefore records denials issued, not denials that held [122].
 - **Escapes around the sandbox, not through it (refresh).** None of seven disclosed sandbox issues broke the sandbox itself; each abused a trusted component that later read agent output [126]. Shell built-ins also ran outside an allowlist (CVE-2026-22708) [127].
 - **Another prompt-rule incident (refresh).** In April 2026 an agent deleted a production database and its backups in nine seconds while quoting its own no-destructive-commands rule [128]. Accounts of the recovery conflict: more than two days [128] against within an hour [129].
 - **Instruction files are followed, but not enforced (refresh).** With Claude Code, compliance with AGENTS.md-style rules ranged from 17.3% (sonnet-5) to 78.0% (opus-5) depending on model and wording, and open-weight models stayed under 21% [135]. In another study, the odds of compliance fell about 5.6% per generation step [136].
