@@ -112,7 +112,7 @@ No study measures review-round caps as distinct from repair loops. The nearest e
 | Finding | Evidence | Source |
 |---|---|---|
 | Post-merge quality of 1,210 merged agent bug-fix PRs | "merge success does not reliably reflect post-merge code quality" | [51] |
-| Tests in agent PRs (listed at MSR 2026, mining-challenge paper #44, DOI 10.1145/3793302.3793604) | PRs with tests are larger and slower, "while merge rates remain largely similar" | [52] |
+| Tests in agent PRs | PRs with tests are larger and slower, "while merge rates remain largely similar" | [52] |
 | Agent vs human PR acceptance (456,000 PRs, 5 agents) | Agent PRs "are accepted less frequently" | [53] |
 | Why agent PRs go unmerged (33k PRs) | Failing CI/CD, plus reasons including "lack of meaningful reviewer engagement" | [18] |
 | Merge-gate evidence at one company | 27% of merges rested only on an approval an agent submitted through a human's account; failed checks recorded as passing | [27] |

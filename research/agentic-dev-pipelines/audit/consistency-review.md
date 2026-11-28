@@ -9,7 +9,7 @@ Scope: the full updated topic (README.md, agentic-dev-pipelines.md, citations.md
 | 1 | Moderate | README said the refresh "kept these conclusions"; the deliverable says four were revised | **Status: RESOLVED** ("kept most ... and revised four") |
 | 2 | Moderate | README gave the 17% to 81.0% gate-miss range without the workload caveat | **Status: RESOLVED** ("different workloads" added) |
 | 3 | Moderate | README dropped "without a monitor" from the 94% sabotage figure | **Status: RESOLVED** (already present in Three Things; checked) |
-| 4 | Moderate | "[72] shares authors with [56]" was not supported by the entries | **Status: RESOLVED** ("includes an author thanked in [56]") |
+| 4 | Moderate | "[72] shares authors with [56]" was not supported by the entries | **Status: RESOLVED** (a targeted re-audit found the [72] authors are Anthropic-affiliated and include the author of [56]; text now says [72] is not independent) |
 | 5 | Moderate | Decision Framework kept "stop and escalate on repeated denials" without the [122] caveat | **Status: RESOLVED** (caveat added) |
 | 6 | Minor | Limitations said every other scraper was down at both probes, but Wikipedia answered at the second | **Status: RESOLVED** |
 | 7 | Minor | Reflection called [170]–[172] a "notification" gap; they are about when and how agents ask | **Status: RESOLVED** |

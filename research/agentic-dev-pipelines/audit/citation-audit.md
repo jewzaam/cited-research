@@ -26,7 +26,13 @@ Scope: the 83 citations added by the refresh ([96]–[178]) and the [36] figures
 
 Metadata notes, also resolved: titles corrected for [141], [142], [146]; [168], [169] and [175] are marked as descriptive labels because their titles are not in the fetched text; [175] author and [172] affiliation corrected; [166] date corrected to 2026-08-05; [154] scoped to CodeRabbit; [164] now quotes "eight among the most prominent" benchmarks. Not changed (judgement calls): [140] and [162] stay tier 3 as single-author preprints.
 
-Not re-audited by an agent: the fixes above were applied by the coordinator after both audits and were checked against the fetched text by hand.
+### Targeted re-audit after fixes
+
+A third isolated agent re-audited the nine corrected citations, the first-run claims the refresh edited ([2], [19], [38], [52], [61], [72], [111]), [124] and [178], and grepped every file for leftover flagged wording. Result: 17 VERIFIED and 1 PARTIAL. No leftover wording was found outside the audit records.
+
+- **[72] PARTIAL.** The deliverable said [72] "includes an author thanked in" [56]. In fact the [72] authors are all listed as Anthropic-affiliated, and one of them wrote [56]. **Status: RESOLVED** (the deliverable and the bounds reference file now say [72] is adversarial but not independent of the vendor).
+
+The [72] fix was not re-audited by an agent.
 
 ## First run (2026-11-28)
 
