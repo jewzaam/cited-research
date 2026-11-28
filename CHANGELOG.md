@@ -2,6 +2,10 @@
 
 Every research add or update to this repo, newest first.
 
+## 2026-11-28
+
+- Added [Agentic Software Development Pipelines: Orchestration, Bounds, Verification and Human Attention](research/agentic-dev-pipelines/)
+
 ## 2026-11-05
 
 - Added [Agent Harness Capabilities and an Isolated Trial Setup](research/agent-harness-trial-setup/)
