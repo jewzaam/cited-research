@@ -38,7 +38,13 @@ Why humans interrupt: the largest reason is corrections (32%), and 17% say "Clau
 - Least-privilege authorisation cut simulated confirmations by 43.4%–89.4% [81].
 - Practitioners decide by "trust, task importance, time pressure" (18 interviews and 115 survey responses). The authors recommend designs that "avoid treating repeated approvals as stable preferences" [91].
 
-No controlled study of approval fatigue in coding agents was found. The 93% and 84% figures are vendor-internal [56][57].
+No controlled study of approval fatigue in coding agents was found. The 93% and 84% figures are vendor-internal [56][57]. The 93% remains vendor telemetry; Anthropic repeats it with "The more approvals a user sees, the less attention they pay to each" [121].
+
+Non-controlled evidence points the same way:
+
+- In an approval game (a blog-post game, not a controlled study), the average player "missed 1 in 3 threats (mean accuracy 66.3%)" over about 409,000 approve/deny decisions; the mix held far more malicious requests than real work [165][166].
+- In a survey of 203 developers, "61% of developers who carefully reviewed most or all generated code still often approved at least one type of agent action without close review" [167].
+- In a vendor experiment, humans blocked about 17% of dangerous commands early in a session, "dropping to about 5% after 50 or more prior prompts" [123].
 
 ## When to ask, when to decide
 
@@ -46,8 +52,11 @@ No controlled study of approval fatigue in coding agents was found. The 93% and 
 - With underspecified instructions, agents tend to guess rather than ask. 55.8–67.8% of runs break an action boundary [74].
 - In 19,371 trajectories, an escalation tool cut budget exhaustion from 34.0% to 6.7%, and a monitor "nearly triples task success" [26].
 - Hedwig's 21-engineer survey reports "frustration with calibrating autonomy" [95]. It gives no efficacy data.
+- Whether to ask "depends on more than its own uncertainty". On 864 synthetic cases, a pairwise coordination policy cut cost "by an average of 18–31%" against standard rules [170]. Synthetic, not real pipelines.
+- Timing matters. "goal clarification loses nearly all value after 10% of execution … input clarification retains value through roughly 50%". "Deferring any clarification type past mid-trajectory degrades performance below never asking at all" [171]. The same study found no model asks within the optimal window and 52% of sessions over-ask [171].
+- In a 16-participant study, a supervision tool (ParallelPilot) raised ticket throughput by 63% on short tasks. It brought no significant improvement in perceived control [172].
 
-**Reading (inference):** the evidence supports asking at the start, on underspecified intent, and escalating on impasse [26][74][90]. It does not support asking per action. Per-action prompts are where the 93% acceptance and approval fatigue come from [56][57].
+**Reading (inference):** the evidence supports asking at the start, on underspecified intent, and escalating on impasse [26][74][90]. It does not support asking per action. Per-action prompts are where the 93% acceptance and approval fatigue come from [56][57]. "Ask at the start" needs refining: goal questions pay off only early, within about 10% of execution, input questions through about 50%, and a question late in the run can be worse than none [171]. Policies for choosing when to ask exist, but the evidence is synthetic [170] or a small lab study [172].
 
 ## Humans at decision points are weak overseers
 
@@ -61,6 +70,11 @@ No controlled study of approval fatigue in coding agents was found. The 93% and 
 | Developers citing "almost right, but not quite" | 66% | [86] |
 
 METR studied 16 developers on 246 tasks [87]. METR now says these early-2025 results "no longer reflect" current impact [87]. The result means a person's own sense of how much an agent helped is not reliable evidence.
+
+Interview and position evidence on weak overseers:
+
+- In 17 developer interviews, "Passing test results guarantee the correctness of agent-generated code" appeared as a heuristic reviewers use, and "skimming becomes the main information processing mechanism" [168].
+- A position paper argues current agent designs "contribute to its degradation" of oversight. "If such approvals are treated as evidence of success, the system can begin to optimize for disincentivizing thoughtful oversight" [169].
 
 An audit of 63 agentic artifacts [93] found:
 
@@ -77,8 +91,8 @@ Its warning: "observability can become a substitute for accountability" [93].
 
 ## Interruption cost (notification design)
 
-- No study of how agents should notify humans was found.
-- The closest evidence is general interruption research. People "completed interrupted tasks in less time with no difference in quality", but with "more stress, higher frustration, time pressure and effort" [89]. "After only 20 minutes of interrupted performance people reported significantly higher stress" [89].
+- No controlled study of notification design for coding agents was found. Work on when agents should ask is in the section above [170][171][172].
+- The closest evidence on notification itself is general interruption research. People "completed interrupted tasks in less time with no difference in quality", but with "more stress, higher frustration, time pressure and effort" [89]. "After only 20 minutes of interrupted performance people reported significantly higher stress" [89].
 - **Inference:** batching notifications to decision points, rather than sending one per action, follows from [89] together with the approval-fatigue evidence [56][57]. It has not been tested directly.
 
 ## Visibility and cost attribution for an absent person
@@ -88,10 +102,39 @@ Its warning: "observability can become a substitute for accountability" [93].
 - Compressing tool output cut tokens by 38.4% but "increased billed cost by 6.8%" [94]. Token counts are a poor proxy for spend.
 - Escalating after 3 consecutive or 20 total denials [56] is the only documented signal that stops a run and returns it to a human.
 
+## Human attention is the bottleneck
+
+- For autonomous agents, "the 240% cumulative effect falls to 80% for the number of projects, and to 30% for actual releases", attributed to "human bottlenecks" (elasticity of substitution 0.23). Two authors disclose paid Microsoft consulting [173].
+- METR's update: a new experiment estimates "a speedup of -18% with a confidence interval between -38% and +9%" for the subset of original developers, which METR introduces as "some evidence for speedup"; its confidence interval includes zero. METR also reports that "30% to 50% of developers told us that they were choosing not to submit some tasks", and calls the data "an unreliable signal" of the current effect [174]. This updates the early-2025 figures in [87][88].
+- Maintainers meet agent output they did not ask for: 1,786 "AI slop" PRs in 76 repositories, with AI use disclosed in 14% of cases [175].
+- Agent PRs were merged 83.8% of the time (475 of 567) against 91.0% for human PRs (516 of 567). The authors flag survival bias, because PRs left open are not counted [148].
+- DORA 2024: AI adoption "significantly increases individual productivity, flow, and job satisfaction. However, it also negatively impacts software delivery stability and throughput" (summary page, no figures) [177].
+
+**Reading (inference):** output rises faster than the human capacity to review and release it, and the two measurement efforts that tried to size the effect carry caveats [173][174].
+
+### Counter-perspectives
+
+One position paper argues that mandatory human review of agent code is "a dead end" because it neither gives meaningful assurance nor scales with throughput [176]. It offers no data. A second position paper warns that approvals treated as success signals degrade oversight [169]. Both support designing for bounded, observable and reversible actions [167] over adding approval points; neither is tested.
+
+## Search provenance (refresh)
+
+Engines whose result sets contained each new source cited in this file (see [citations.md](../citations.md), Found by):
+
+| Engine set | New sources |
+|---|---|
+| Brave only | [148], [165], [168], [169], [170], [171], [172], [176] |
+| Yahoo only | [121], [173], [174] |
+| Brave and Yahoo | [167], [175], [177] |
+| Direct (not found by search) | [123], [166] |
+
+Only one engine found: [148], [165], [168], [169], [170], [171], [172], [176] (Brave) and [121], [173], [174] (Yahoo). [123] and [166] were reached directly.
+
 ## Gaps and Limitations
 
-- No controlled study of approval fatigue, notification timing or digest design for coding agents was found.
-- The telemetry [85] is vendor data from a vendor's own product.
-- The METR figures [87][88] are from early 2025.
+- No controlled study of approval fatigue, notification timing or digest design for coding agents was found. The new evidence is a game [165][166], a survey [167], interviews [168], position papers [169][176] and synthetic or small-sample studies [170][172].
+- The telemetry [85] is vendor data from a vendor's own product, as are the 93% figure [56][121] and the session-length decline [123].
+- [173] has disclosed paid consulting by two authors, and [174] calls its own data "an unreliable signal".
+- Several new sources were found by only one engine (see Search provenance).
+- The METR figures [87][88] are from early 2025 and are superseded by [174].
 - [93], [94] and [95] are 2026 preprints or demos, read at abstract level.
 - [93]'s arXiv ID (2609) does not match its stated submission month (August 2026). Its metadata is unverified.
