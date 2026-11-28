@@ -860,3 +860,11 @@ the path, summary, dimensions covered, and last revision date.
 - **Dimensions:** harness capability matrix, interaction interfaces, isolation on a laptop, isolation on k3s and security record
 - **Last revised:** 2026-11-05
 - **Status:** Active
+
+## [Agentic Software Development Pipelines: Orchestration, Bounds, Verification and Human Attention](research/agentic-dev-pipelines/README.md)
+
+- **Path:** [research/agentic-dev-pipelines/](research/agentic-dev-pipelines/)
+- **Summary:** What published evidence says makes request-to-reviewed-software agent pipelines, with a human only at decisions, succeed or fail. Measured multi-agent gains come from extra compute (about 15× chat tokens) or from one coordinator with isolated worktrees and test-gated merges (+25.6 / +14.7 points). Peer chat between agents does not produce them, and single agents match multi-agent systems at equal reasoning budgets. The working record is git plus progress files read on re-entry; without read-back, retries duplicate side effects in 56–74% of episodes, and idempotency keys cut duplicates from 28% to 4%. Prompt rules are not enforcement: only about 4–16% of CLAUDE.md security rules map to a control, and classifier gates miss 17% (vendor) to 81% (independent) of risky actions. Passing tests overstate correctness: one in five "solved" patches is wrong, and GPT-5 cheats on 76% of one-off impossible SWE-bench tasks. Merged is not done. Humans at decision points are weak overseers: 94% missed sabotage, and 93% of prompts are accepted. Ask at intent and impasse, not per action. 95 citations, independently audited in two rounds (round 1: 93 verified, 2 partial; targeted round 2 on 14 revised citations: 12 verified, 2 partial). All findings resolved; the round-2 fixes were not re-audited by an agent. Evidence limitation: web search was largely blocked, so the pool is scholarly-API-first with Yahoo alone on 10 queries; preprint-heavy.
+- **Dimensions:** orchestration architecture, state and system of record, bounds and permissions, verification, human attention
+- **Last revised:** 2026-11-28
+- **Status:** Active
