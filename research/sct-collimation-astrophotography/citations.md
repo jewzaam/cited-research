@@ -9,12 +9,15 @@ All sources were fetched in-session on 2026-11-28. Tier rubric:
 - **Tier 3:** practitioner reference sites, vendor tutorials, established hobby authors
 - **Tier 4:** forums, mailing-list archives, personal pages without editorial review
 
+A vendor's manual or help page for its own product is Tier 2; a vendor's marketing or
+tutorial page is Tier 3. Either way the vendor has a stake, flagged per entry.
+
 **Access notes.** Cloudy Nights, Stargazers Lounge, AstroBin and IceInSpace refused the
 automated fetch (HTTP 403 or connection reset); one Cloudy Nights thread [64] and one
 practitioner page [52] were read from a Wayback Machine copy, noted per entry. Several
 Optica (Optics Express, Applied Optics) DOI pages returned only a cookie shell; for those
 papers only an abstract page or a citing summary was read, noted per entry. Which search
-engines returned each source is tabulated in the deliverable's
+engines returned each source is summarised in the deliverable's
 [Methodology](sct-collimation-guide.md#methodology).
 
 ## Manufacturer documentation (Celestron)
@@ -37,7 +40,7 @@ Defocus "by about one turn of the focus knob"; "Make only small 1/10th-of-a-turn
 **[4]** Celestron Engineering Team. "EdgeHD Optics" white paper, ver. 04-2013.
 <https://s3.amazonaws.com/celestron-site-support-files/support_files/edgehd_whitepaper_final.pdf>
 **Tier:** 2
-Back focus 146.05 mm (EdgeHD 9.25/11/14) and 133.35 mm (EdgeHD 8), sensor "within ±0.5mm"; corrector centred at the factory with nylon-tipped screws sealed with Loctite; tolerances "considerably tighter than those of the classic SCT design"; an aspheric secondary "places demands on alignment and centration"; factory rejects focus shift "more than 30 arcseconds"; classic SCT edge best focus ~0.6 mm in front of the focal plane.
+Back focus 146.05 mm (EdgeHD 9.25/11/14) and 133.35 mm (EdgeHD 8), sensor "within ±0.5mm"; corrector centred at the factory with nylon-tipped screws sealed with Loctite; tolerances "considerably tighter than those of the classic SCT design"; the rejected aspheric-secondary alternative "places demands on alignment and centration", whereas in the EdgeHD "the primary and secondary mirrors retain smooth spherical surfaces"; factory rejects focus shift "more than 30 arcseconds"; in an 8-inch coma-free SCT example, edge best focus ~0.6 mm in front of the focal plane.
 
 **[5]** Celestron. "RASA 8 Telescope Manual."
 <https://celestron-site-support-files.s3.amazonaws.com/support_files/91073_RASA%208_Telescope_Manual_5Lang_Web%20Only.pdf>
@@ -67,12 +70,12 @@ Back focus definition; C5/C6/C8 ~127 mm; EdgeHD 133.35 mm from the reducer plate
 **[10]** Celestron. "My image shifts when I'm focusing my SCT ..." Celestron Knowledgebase.
 <https://www.celestron.com/blogs/knowledgebase/my-image-shifts-when-i-m-focusing-my-sct-and-after-i-get-a-great-focus-the-focus-will-change-what-is-happening>
 **Tier:** 2
-Final focus counter-clockwise "moves the mirror upwards (inwards) against gravity minimizing the possibility of image shift and mirror flop"; flop often appears "when moving through the meridian"; mirror locks recommended for flop during astrophotography (see the contradiction with [11], [12]).
+Final focus counter-clockwise "moves the mirror upwards (inwards) against gravity minimizing the possibility of image shift and mirror flop"; flop often appears "when moving through the meridian"; recommends mirror locks against flop during astrophotography, yet also says the C14 locks "are intended for scope transport only" (see [11], [12]).
 
 **[11]** Celestron. "How do my EdgeHD mirror support knob / flexible tension clutches work?" Celestron Knowledgebase.
 <https://www.celestron.com/blogs/knowledgebase/how-do-my-edgehd-mirror-support-knob-flexible-tension-clutches-work-will-they-interfere-with-focusing-my-scope>
 **Tier:** 2
-C14 locks "are intended for scope transport only" and not to prevent mirror shift; "Never focus when these locks are engaged".
+locks "should be used when the telescope is transported, not to prevent mirror shift"; "Never focus when these locks are engaged".
 
 **[12]** Celestron. "EdgeHD 14 Primary Mirror Lock Screw Addendum," 2020-04.
 <https://celestron-site-support-files.s3.amazonaws.com/support_files/91060-XLT_EdgeHD%201400_Primary_Mirror_Lock_Screw_Addendum>
@@ -140,7 +143,7 @@ Multi-star method on an in-focus frame, "same calculation as the Curvature Map";
 
 **[24]** MetaGuide 2024 documentation (smallstarspot.com).
 <https://smallstarspot.com/metaguide/MetaGuide2024.htm>
-**Tier:** 3 (vendor)
+**Tier:** 2 (official documentation of a commercial product)
 In-focus Airy-pattern collimation with a video camera; "If any tool disagrees with the Airy pattern" the tool is wrong; coma dot offset toward the flare; "With an SCT, you typically want to move the star in the direction of the flare itself"; best collimation may occur with the donut off centre; old bright-star advice "does not apply to video".
 
 **[25]** Innovations Foresight. "SkyWave: Telescope Collimation and Wavefront Sensing using AI."
@@ -150,7 +153,7 @@ Wavefront from "a single defocused star"; 30-60 s exposures to average seeing; v
 
 **[26]** Innovations Foresight. "SkyWave Collimator (CT)" help page.
 <https://www.innovationsforesight.com/software/help/SKG/SkySurveyorHTML/SkyWaveCollimatorCT.html>
-**Tier:** 3 (vendor)
+**Tier:** 2 (official documentation of a commercial product)
 "SKW requires a mathematical model for each telescope"; retrieves coma, astigmatism and spherical aberration.
 
 **[27]** Innovations Foresight. "Celestron EdgeHD back focus tolerance."
@@ -262,7 +265,7 @@ Round below eccentricity 0.42 (aspect ratio 0.91), attributed to PixInsight docu
 **Tier:** 3 (Newtonian context)
 "Coma will remain on the same side of the star and will not reverse on the other side of focus. Other distortions such as astigmatism or pinched optics will appear to rotate or flip".
 
-**[48]** Legault, Thierry. "Collimation of a telescope" (astrophoto.fr).
+**[48]** Legault, Thierry (site owner; the fetched page shows no author line). "Collimation of a telescope" (astrophoto.fr).
 <http://www.astrophoto.fr/collim.html>
 **Tier:** 3
 Three-stage method (defocused at ~D-mm magnification, then 2-3x D, then focused Airy pattern); donut-only collimation can leave planetary images losing "more than 50 % of their contrast"; SCTs "extremely sensitive"; fig. A to B is "less than 1/20 th of a turn"; the mildest pattern shown is equivalent to "a spherical aberration of l /7"; put the star where the sensor centre will be.
@@ -311,7 +314,7 @@ Pattern rules: one-sided flare worse toward edges, centre sharper → alignment 
 **[57]** Simmons, Rich (excerpt on astroguide.starlust.de). "Real star collimation with CCD or CM" (RC procedure).
 <https://astroguide.starlust.de/html/3bRealStarCollimationwithCCDorCM.html>
 **Tier:** 3 (RC telescopes)
-Exposures "typically 5~30 seconds to avoid tracking issues"; one-sided elongation "generally not optimally collimated"; balanced images with artefacts point to mount, tracking or polar alignment.
+Exposures "typically 5~30 seconds to avoid tracking issues"; one-sided elongation "generally not optimally collimated"; balanced images with artefacts may have other issues such as "the mount, optics, tracking or polar alignment".
 
 **[58]** SharpCap forum, Site Admin. "Collimation" thread, 2022-07-07.
 <https://forums.sharpcap.co.uk/viewtopic.php?t=5610>
@@ -326,12 +329,12 @@ SCTs "may hold this collimation for months or years"; mirror flop "often confuse
 **[60]** MAPUG-Astronomy archive. "Collimation & Quality Testing Issues, page 1."
 <https://www.skymtn.com/mapug-astronomy/MAPUG/Collimn1.htm>
 **Tier:** 4
-Conflicting screw-tension advice (Hamlett "*Gentle* finger tight"; Williams "snug is plenty tight"); askew dew cap gives "flattened diffraction rings on one side"; other causes of apparent collimation loss (corrector movement, image shift, tube looseness); a corrector rotation of "10 degrees CCW" cured tri-lobed stars (single report); Hart: collimation "one of the lessor hurtles".
+Askew dew cap gives "flattened diffraction rings on one side"; other causes of apparent collimation loss (corrector movement, image shift, tube looseness); a corrector rotation of "10 degrees CCW" cured tri-lobed stars (single report); Hart: collimation "one of the lessor hurtles".
 
 **[61]** MAPUG-Astronomy archive. "Collimation & Optical Issues, page 2."
 <https://www.skymtn.com/mapug-astronomy/MAPUG/Collimn2.htm>
 **Tier:** 4
-"When the laser beam is not perfectly aligned, the collimation obtained will not be correct"; members agreed star testing was superior; "The reducer can re-introduce all of the aberrations"; artificial star "maybe 150 to 200 feet away".
+Conflicting screw-tension advice (Hamlett "*Gentle* finger tight"; Williams "snug is plenty tight"); "When the laser beam is not perfectly aligned, the collimation obtained will not be correct"; members agreed star testing was superior; "The reducer can re-introduce all of the aberrations"; artificial star "maybe 150 to 200 feet away".
 
 **[62]** MAPUG-Astronomy archive. "Star test."
 <https://www.skymtn.com/mapug-astronomy/MAPUG/StarTest.htm>
@@ -379,7 +382,7 @@ Coma "has identical patterns on either side of defocus"; at 0.95 Strehl one side
 **[70]** McLeod, Brian A. "Collimation of fast wide-field telescopes." *Publications of the Astronomical Society of the Pacific*, 108:217, 1996. DOI: 10.1086/133712.
 <https://adsabs.harvard.edu/pdf/1996PASP..108..217M>
 **Tier:** 1
-"Since the coma due to miscollimation is constant with field position we correct for it on axis"; tilt about the neutral point does not change coma (prime focus for a classical Cassegrain); residual astigmatism linear in field, "necessary to make measurements off-axis"; tilt "to within an error of 0.04 degrees" in "10-15 minutes"; focal-surface tilt from other causes needs "some caution". Scanned PDF: equation text garbled; only prose and clearly legible numbers used.
+"Since the coma due to miscollimation is constant with field position we correct for it on axis"; tilt about the neutral point does not change coma (prime focus for a classical Cassegrain); residual astigmatism linear in field, "necessary to make measurements off-axis"; simulations give tilt "to within an error of 0.04 degrees" in "10-15 minutes"; focal-surface tilt from other causes needs "some caution". Scanned PDF: equation text garbled; only prose and clearly legible numbers used.
 
 **[71]** Schechter, Paul L.; Levinson, Rebecca Sobel. "Generic Misalignment Aberration Patterns in Wide-Field Telescopes." arXiv:1009.0708v2, revised 2011-05-23 (published in *PASP*, DOI 10.1086/661111).
 <https://arxiv.org/html/1009.0708v2>
@@ -414,7 +417,7 @@ Misaligned Cassegrain keeps a coma-free point "no longer located in the center o
 **[77]** Kent, Stephen M. "Non-axisymmetric aberration patterns from wide-field telescopes using spin-weighted Zernike polynomials." *PASP* 130:044501, 2018. DOI: 10.1088/1538-3873/aaa6b8.
 <https://doi.org/10.1088/1538-3873/aaa6b8>
 **Tier:** 1
-"a tilt and offset can be combined to eliminate coma at the field center"; misaligned astigmatism pattern keeps "a high degree of symmetry".
+"a tilt and offset can be combined to eliminate coma at the field center"; the misaligned system "still retains a high degree of symmetry".
 
 **[78]** Ma, Zhaoming; Bernstein, Gary; et al. "Diagnosing space telescope misalignment and jitter using stellar images." arXiv:0809.2954, 2008.
 <https://arxiv.org/html/0809.2954>
@@ -429,14 +432,14 @@ Eq. 20 "Q(x,y)=4\left(d+\frac{4}{3}s\right)a+\frac{1}{3}c^{2}" for PSF elliptici
 **[80]** Tokovinin, Andrei; Heathcote, Steve. "Donut: measuring optical aberrations from a single extrafocal image." *PASP* 118:1165, 2006. DOI: 10.1086/506972.
 <https://doi.org/10.1086/506972>
 **Tier:** 1
-Zernike fit to one defocused image; sign recovery needs to know "if the donut is intra‐ or extrafocal"; accuracy "can reach 25 nm, or λ/25"; used on SOAR and the Blanco 4 m.
+Zernike fit to one defocused image; sign recovery needs to know "if the donut is intra‐ or extrafocal"; rms accuracy "can reach 25 nm, or λ/25"; used on SOAR and the Blanco 4 m.
 
 **[81]** Xin, Bo; Claver, Chuck; Liang, Ming; et al. "Curvature Wavefront Sensing for the Large Synoptic Survey Telescope." arXiv:1506.04839 (published in *Applied Optics*, DOI 10.1364/AO.54.009045).
 <https://arxiv.org/pdf/1506.04839>
 **Tier:** 1
-The intra/extra-focal brightness difference "is proportional to the Laplacian, or curvature, of the wavefront" (Roddier).
+Curvature sensing (Roddier) with intra- and extra-focal images: the derivative of the local image brightness "is proportional to the Laplacian, or curvature, of the wavefront".
 
 **[82]** Megias Homar, Guillem; et al. "The Active Optics System on the Vera C. Rubin Observatory: Optimal Control of Degeneracy among the Large Number of Degrees of Freedom." *ApJ* 974:108, 2024. DOI: 10.3847/1538-4357/ad6cdc.
 <https://doi.org/10.3847/1538-4357/ad6cdc>
 **Tier:** 1
-"the secondary mirror tilt can be degenerate with primary mirror astigmatism if an insufficient number of sensors are used."
+Citing Sutherland et al. (2015) on VISTA: "the secondary mirror tilt can be degenerate with primary mirror astigmatism if an insufficient number of sensors are used."

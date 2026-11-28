@@ -22,17 +22,18 @@ sources qualify that in four ways:
 
 - **"Collimated" is not the same as "aligned".** The user adjusts only secondary tilt [1],
   [3]. Tilt can cancel on-axis coma caused by decenter [70], [77], so "even grossly
-  misaligned SCT can act as well collimated" [66]. What can be achieved is zero coma at one
+  misaligned SCT can act as well collimated" [66]. This is shown for Cassegrain geometry;
+  for aplanatic SCTs the one SCT source is internally inconsistent [66]. What can be achieved is zero coma at one
   field point, not a coaxial system.
-- **It is not equally adjustable on every design.** The RASA has no secondary; the primary
-  and corrector are fixed at the factory and only the lens group tilts [6]. The EdgeHD
+- **It is not equally adjustable on every design.** On the RASA the primary and corrector
+  are fixed at the factory and only the lens group tilts [6]. The EdgeHD
   corrector is factory-centred and not user-adjustable [4].
-- **It does not stay put on every SCT.** Mirror flop changes collimation with pointing
-  [10], [64], and one owner reports oblong stars from internal flexure even with the primary
+- **It does not stay put on every SCT.** Mirror flop changes focus with pointing
+  [10] and, per a forum thread, collimation [64], and one owner reports oblong stars from internal flexure even with the primary
   fixed [64].
 - **Collimation may not be the limiting fault.** Seeing, tracking, sensor tilt and spacing
   all produce similar-looking stars [45], [56], and one SCT owner calls collimation "one of
-  the lessor hurtles" to good images in typical seeing [60]. The question does not ask how
+  the lessor hurtles" to producing good images [60]. The question does not ask how
   good is good enough at a given image scale and seeing; no source found answers that in
   numbers for SCT imaging.
 
@@ -99,7 +100,7 @@ telescopes with the stop on the primary [74], unlike the corrector stop of an SC
 **SCT-specific (practitioner reference, Tier 3).** A classic SCT has design coma, so adding
 field-constant misalignment coma moves the coma-free point off centre "in the direction where
 the misalignment coma is subtracted"; in an aplanatic SCT the same misalignment gives "coma
-evenly distributed across the field" [66]. This matches the peer-reviewed distinction between
+evenly distributed across the field" [66]. This matches an institutional summary of peer-reviewed work that distinguishes
 misaligned Cassegrain (offset coma-free point) and Ritchey-Chrétien (uniform coma) telescopes
 [76]. Size: "0.1° secondary tilt would induce over 0.7 waves of coma" [66]. Tilt and decenter
 trade against each other about a neutral point [70], [65]:
@@ -116,7 +117,8 @@ Q(x,y)=4\left(d+\frac{4}{3}s\right)a+\frac{1}{3}c^{2}        [79]
 ```
 
 An astigmatic star is round exactly at focus [79]. Defocused images carry Zernike
-information that professional donut and curvature sensing extract to about λ/25 [80], [81].
+information that professional donut fitting extracts to an rms accuracy of about λ/25 [80];
+curvature sensing uses the same intra- and extra-focal images [81].
 No source gives a formula from donut-shadow offset to coma amplitude.
 
 **Appearance.** Coma looks the same on both sides of focus; astigmatism elongates
@@ -132,9 +134,10 @@ or pinched optics flip or rotate [47].
 - **How to sample.** Hundreds of stars per frame [32], at least 200 for Siril reliability
   [33], 50-100+ for CCDInspector's viewer [23]; measure subs, not stacks [33]; tilt can be
   measured slightly out of focus but spacing needs critical focus [44].
-- **What collimation looks like.** In an aplanatic or corrected train: stars elongated on one
-  side and round on the opposite side, with comatic flare [15], [66]; a centred defocused star
-  that is not concentric [22], [64]. In a classic SCT without a corrector, the best-star point
+- **What collimation looks like.** With a coma corrector on a classic SCT: stars "elongated
+  on one side of the image but round on the opposite side" [15]. In an aplanatic SCT the
+  misalignment coma is "evenly distributed across the field" [66]. In every design: a
+  centred defocused star that is not concentric [22], [64]. In a classic SCT without a corrector, the best-star point
   is displaced from the centre [66].
 - **What it is not.** Round in short subs but elongated in long subs, or elongation scaling
   with exposure, points to tracking or flexure [45]; uniform same-direction elongation across
@@ -143,10 +146,12 @@ or pinched optics flip or rotate [47].
 
 ## 4. Identifying and correcting it (Dimension 4)
 
-For SCT and EdgeHD secondaries, the screw nearest the thin side of the donut is found with a
-finger shadow [1], [13]; the screw turn should move the star toward the bright, "fat" or
-skewed side [16], [3], then the star is re-centred [1]. The RASA rule is worded the other way
-("towards the thin side") because a different element moves [6]. CCDInspector and MetaGuide
+For SCT and EdgeHD secondaries, the screw is located with a finger shadow on the narrowest
+part of the rings (between two screws, Celestron picks the one further from the finger) [1],
+[13]; the screw turn should move the star toward the bright or "fat" side [16], [13], then
+the star is re-centred [1]. The RASA rule is worded the other way
+("towards the thin side") [6]; the lens group moves instead of the secondary, but no source
+explains the reversal. CCDInspector and MetaGuide
 give the direction on screen [22], [24]. Iterate with small turns, re-centring each time; the
 error can move to a new axis that needs another screw [13]; stop when seeing makes the
 measured direction jump by more than 30-40° [22]. Verify in focus (the dark ring extinguishes
@@ -157,7 +162,7 @@ exposures [15]).
 
 | Fault | Field signature | Discriminator | Correct with | Sources |
 |---|---|---|---|---|
-| Collimation | One-sided coma in corrected trains; centred donut not concentric | Asymmetry fixed to the tube; centred defocused star | Secondary screws (lens group on RASA) | [15], [22], [55], [6] |
+| Collimation | One-sided elongation with a corrector [15]; field-wide coma in aplanatic SCTs [66]; centred donut not concentric | Asymmetry fixed to the tube; centred defocused star | Secondary screws (lens group on RASA) | [15], [22], [55], [6] |
 | Backfocus | Symmetric: all corners alike | Centre-then-corner focus direction | Spacers; EdgeHD 146.05 mm ±0.5 mm (Celestron) | [42], [4], [7] |
 | Sensor tilt | One edge sharp, opposite soft at every focus | Linear focus plane; asymmetry rotates with the camera | Tilt plate, after spacing | [35], [55], [41], [44] |
 | Decentred sensor | One bad side tilt cannot fix | Asymmetric flat vignetting | Re-centre the sensor | [44] |
@@ -178,15 +183,16 @@ This sequence is assembled from the sources cited at each step; the order (spaci
 tilt before final collimation check on the camera) is the document's synthesis from [44],
 [55] and [15].
 
-1. Cool down 45 minutes or more [3].
+1. Allow about 45 minutes to reach equilibrium after a large temperature change
+   (Celestron) [3].
 2. Set the manufacturer's back focus for your train [4], [7], [8], [9].
 3. Collimate on a centred star: defocused, then lightly defocused, then focused [1], [48],
-   [49], with the imaging train in place [24], [58], ending focus against gravity [3].
+   [49], with the imaging train in place [58], ending focus against gravity [3].
 4. Take subs of a star-rich field; measure tilt % and off-axis aberration (ASTAP or Siril)
    or run a Hocus Focus sweep [32], [33], [35].
 5. If corners differ: rotate the camera and re-measure; asymmetry that follows the camera is
    tilt, asymmetry fixed to the tube is collimation [55]. Fix spacing first, then tilt [44].
-6. If one side is comatic in a corrected train: small secondary turns (1/8 turn or less) and
+6. If stars are elongated on one side with a corrector: small secondary turns (1/8 turn or less) and
    re-check edge stars [15].
 7. Re-check collimation at other altitudes if stars change across the meridian [64], [10].
 8. Record the result (a laser return-beam mark, or the tool's error figure) to repeat it
@@ -195,13 +201,14 @@ tilt before final collimation check on the camera) is the document's synthesis f
 ## Counter-perspectives
 
 - **Leave it alone.** Celestron: if unsure, "it's best not to make any adjustments" [1];
-  SCTs "may hold this collimation for months or years" [59]; Moreno advises low-power visual
-  users to leave everything alone [49].
-- **Collimation is rarely the real culprit.** Apparent collimation loss can come from corrector movement, image shift or tube looseness
+  SCTs "may hold this collimation for months or years" [59]; Moreno says to leave everything alone only if
+  you do not care about top performance and everything looks fine, and argues collimation
+  helps at low power too [49].
+- **Collimation may not be the limiting fault.** Apparent collimation loss can come from corrector movement, image shift or tube looseness
   [60]; spacing errors mimic alignment errors [56].
 - **Visual methods are not enough for imaging.** GoldFocus says so [28], but it sells an
-  alternative and its examples are Newtonian; Hart reports that critical collimation did not
-  visibly improve images in typical seeing [60].
+  alternative and its examples are Newtonian; Hart writes that "critical collimation does not result in visibly"
+  better images in his typical seeing [60].
 - **Lasers are overrated.** A misaligned beam gives wrong collimation [61]; Glatter and
   Hotech themselves finish with a star test [19], [17].
 - **A centred donut is not the target.** MetaGuide says best collimation may occur with the
@@ -211,20 +218,26 @@ tilt before final collimation check on the camera) is the document's synthesis f
 
 1. **EdgeHD backfocus tolerance:** ±0.5 mm [4] vs 1-3 mm with the reducer [7] vs ±20-50 mm
    seeing-limited [27]; different criteria.
-2. **Mirror locks:** recommended against flop [10], [59] vs transport-only [11], [12] and a
-   report that a lock ruined collimation [63].
+2. **Mirror locks:** one Celestron page recommends locks against flop and also calls the C14
+   locks transport-only [10]; [11], [12] treat them as transport locks; [59] calls locking the
+   primary the only true cure; [63] reports a lock that ruined collimation.
 3. **Direction rules:** SCT "toward the fat part" [16] vs RASA "towards the thin side" [6];
    different elements, no source explains the difference.
 4. **Screw tension:** "TIGHT is better" [49] vs "*Gentle* finger tight" and "snug is plenty
-   tight" [60].
+   tight" [61].
 5. **Thumbscrews:** stock screws preferred [16] vs knob-headed screws recommended [18].
 6. **Bright stars:** avoid [51] vs fine for video [24].
 7. **Uniform vs one-sided:** "the asymmetry is uniform across the entire field" [54] (a
-   Newtonian-centric page) vs one-sided elongation [15]; telescope-optics.net reconciles them
-   by design (classic vs aplanatic SCT) [66].
+   Newtonian-centric page) and field-uniform coma in aplanatic SCTs [66], [67] vs one-sided
+   elongation with a coma corrector on a classic SCT [15]. Unresolved: no source says what an
+   aplanatic SCT shows once field astigmatism and curvature are added.
 8. **Exposure for defocused-star tools:** 0.5-2 s [22] vs 30-60 s [25]; live iteration vs
    averaging seeing.
 9. **telescope-optics.net on aplanatic decenter compensation** contradicts itself [66].
+10. **Eccentricity thresholds:** below about 0.42 not perceptible [37], [46] vs below 0.45
+    round and below 0.6 acceptable [39] vs user medians of 0.5-0.6 [38]; perception vs practice.
+11. **Tilt thresholds:** ASTAP ≥20% a problem [32] vs Siril >10% [33]; the tools use different
+    reference points [44].
 
 ## Evidence classes
 
@@ -233,7 +246,7 @@ tilt before final collimation check on the camera) is the document's synthesis f
 | Misalignment coma field-constant; misalignment astigmatism field-linear and zero on axis; tilt/decenter compensation; binodal astigmatism (RC); donut wavefront sensing | **Peer-reviewed physics** [70]-[74], [77]-[82]; for SCTs by transfer, not direct study |
 | SCT magnitudes (waves per 0.1°), classic vs aplanatic field behaviour, zero-coma condition | **Practitioner optics reference** (Tier 3) [65]-[69], consistent with [76] |
 | Back focus values, what is adjustable, screw step sizes, mirror clutch use | **Manufacturer documentation** [1]-[15] |
-| Tilt % and eccentricity definitions and thresholds | **Official software documentation** [32]-[35], [37] |
+| Tilt % and eccentricity definitions and thresholds | **Official software documentation** [32]-[35]; the PixInsight eccentricity threshold only as a forum quote of its documentation [37] |
 | Camera-rotation test, decentred-sensor diagnosis, mirror-flop test, screw tension, "collimation is rarely the culprit" | **Practitioner and forum folklore** [44], [55], [56], [60], [64] |
 
 ## Methodology
@@ -259,7 +272,8 @@ unattended run; the coordinator decided scope questions and records them here.
 
 The skill's `--health` probe tests only the scraper backends, so it reported one live
 backend even though the Brave API answered; its stop condition (fewer than two live
-backends) was overridden because three engines answered through their APIs.
+backends) was overridden because Brave (API), Yahoo (through the ddgs scraper) and the scholarly
+APIs answered.
 
 **Queries run (excluding probes).**
 
@@ -305,8 +319,8 @@ returned cookie shells; open copies or abstract pages were used where found.
 ## Limitations
 
 - **Peer-reviewed vs practitioner material.** Of 82 citations, 11 are Tier 1 (all in the
-  optics section), 28 are Tier 2 (manufacturer, official software documentation, institutional
-  summaries), 33 are Tier 3 (practitioner and vendor pages) and 10 are Tier 4 (forums and
+  optics section), 30 are Tier 2 (manufacturer, official software documentation, institutional
+  summaries), 31 are Tier 3 (practitioner and vendor pages) and 10 are Tier 4 (forums and
   mailing-list archives). The physics is peer-reviewed;
   nearly every practical rule (screw direction, step size, tilt-vs-collimation tests,
   thresholds) is practitioner knowledge.
@@ -326,4 +340,5 @@ returned cookie shells; open copies or abstract pages were used where found.
   McLeod's scanned equations were garbled [65], [70].
 - **Not answered.** A numeric tolerance for "collimated enough" at a given image scale and
   seeing; a formula from donut offset to coma; a validated metric threshold that separates
-  tilt from collimation; a measured comparison of collimation methods.
+  tilt from collimation; a measured comparison of collimation methods; what field pattern an
+  aplanatic SCT shows once field astigmatism and curvature are added.

@@ -19,8 +19,8 @@ found; the best evidence here is manufacturer documentation (Tier 2).
 | Pre-1980 Celestron | Centre pivot screw plus three set screws | — | [20] |
 
 Step sizes published for the secondary screws range widely: 1/10 turn at most [1];
-1/6 to 1/8 turn [2], [3]; about 1/8 turn to start [16]; 1/16 turn [52]; a 1/20 turn or
-less at the end [49]; "1/32 range or smaller" in a forum report [64]. Legault states the
+1/6 to 1/8 turn [2], [3]; about 1/8 turn to start [16]; 1/16 turn [52]; "1/12 of a turn or
+so", and at most a 1/20 turn for each of the other two screws when the top screw is moved [49]; "1/32 range or smaller" in a forum report [64]. Legault states the
 change from his mildly misaligned figure to the aligned one "represents less than 1/20 th
 of a turn" on an SCT [48]. Meade's older three-screw design had a total range "often less
 than one-half turn" [21]; Meade warns not to loosen screws "more than two full turns" [13].
@@ -35,27 +35,29 @@ than one-half turn" [21]; Meade warns not to loosen screws "more than two full t
 | Artificial star or sun glint | Ball bearing or ornament in sunlight, or a commercial artificial star | Daytime, no tracking, no seeing | A close source adds spherical aberration: at ten focal lengths "about 1/4 wave P-V" overcorrection | [2], [62], [69] |
 | Daytime target on the bench | Purpose-built on-axis target (BAA method) | Repeatable, indoors | "There is no accepted ‘standard’ daytime collimation routine for an SCT"; a star test is still needed | [50] |
 | Laser for SCT (Hotech SCA) | Laser in the visual back, return beam on a target | Records and repeats a known-good state | "the beam will seldom return to dead center"; the convex secondary magnifies error; you "pre-mark" the dot after a star collimation | [17] |
-| Three-beam laser artificial star (Hotech ACT) | Beams act as a star about 3 ft away | Indoors | Vendor lists cases where laser and star disagree (co-alignment, mirror flop, non-square visual back) | [18] |
+| Three-beam laser artificial star (Hotech ACT) | Beams act as a star about 3 ft away | Short distance, no sky needed | Vendor lists cases where laser and star disagree (co-alignment, mirror flop, non-square visual back) | [18] |
 | Single-beam laser (Glatter) | Marks beam impact position | Fast return to a remembered setting | "Only the angular alignment of the secondary is adjustable"; final setting is "with a star test" | [19] |
 | Camera + overlay (Al's Collimation Aid) | Two circles over a defocused star on the screen | Objective centring of shadow and disc | Still a donut-centring method | [30], [31] |
 | CCDInspector single defocused star | Software measures the donut, arrow shows direction | Quantified error; "less than 1" in good seeing | Star must stay near the centre on SCTs; seeing makes the arrow jump | [22] |
 | CCDInspector Collimation Viewer | Uses an in-focus frame with 50-100+ stars | Uses frames you already take | Needs correct knob and chip orientation set up | [23] |
-| MetaGuide (video, focused) | Live Airy pattern, coma dot and flare direction | Works "even in mediocre" seeing with small pixels | Vendor documentation; colour cameras need an IR-pass filter | [24] |
+| MetaGuide (video, focused) | Live Airy pattern, coma dot and flare direction | Works "even in mediocre" seeing with small pixels | Vendor documentation; colour cameras work better with white-balance tuning or an IR-pass filter | [24] |
 | SkyWave (AI wavefront) | Wavefront from one defocused star, 30-60 s exposures | Separates coma, astigmatism, spherical; maps the field | Paid model per telescope; accuracy claim is the vendor's own | [25], [26] |
 | Kolligator | Averages many frames of the shadow offset; names the screw | Free, averages seeing | Small new project; "does not replace more sophisticated tools" | [29] |
 | GoldFocus mask (vendor) | Mask-based measurement | — | Its claim that visual methods cannot reach imaging standards comes from a seller of an alternative and uses a Newtonian example | [28] |
-| Imaging frames at the field edge | 5-10 s exposures, compare edge and corner stars | Tests what the camera sees | Confounded by tilt and spacing (see [confounding faults](confounding-faults.md)) | [15] |
+| Imaging frames at the field edge | 5-10 s exposures, compare edge and corner stars | Tests what the camera sees | Confounded by tilt and spacing [44], [56] (see [confounding faults](confounding-faults.md)) | [15] |
 
 ## Conditions that apply to every method
 
 - Equilibrium first: Celestron allows "45 minutes for the telescope to reach equilibrium" [3].
 - Centre the test star; an off-centre defocused star "will not be concentric even with
-  perfect collimation" [64]; on SCTs edge stars are distorted by field curvature [52].
+  perfect collimation" [64]; on SCTs edge stars are distorted by field curvature, astigmatism and other impairments [52].
 - Collimate in the configuration you will image with: Celestron advises collimating without
-  the diagonal when imaging [1]; MetaGuide uses the exact imaging train [24]; the SharpCap
+  the diagonal when imaging [1]; the SharpCap
   developer notes focuser flex under the camera and advises a final tweak with the imaging
   train in place [58]; a reducer "can re-introduce all of the aberrations" [61].
-- RASA: "The astrograph must be collimated with a camera installed" [5].
+- RASA: "The astrograph must be collimated with a camera installed" [5]; a dealer's
+  artificial-star write-up adds that a RASA cannot be collimated with an eyepiece, "we need a
+  camera", and finishes when the pattern is symmetrical intra- and extrafocally [53].
 - Star brightness: asterism.org says avoid very bright stars (magnitude 2-3 is good) [51];
   MetaGuide says that advice "does not apply to video" [24].
 
@@ -67,7 +69,7 @@ than one-half turn" [21]; Meade warns not to loosen screws "more than two full t
 - **EdgeHD.** Factory-centred corrector with tighter tolerances; the user only tilts the
   secondary [3], [4]. Starizona's f/6.3 corrector "will not work with coma-free designs like
   the Celestron Edge HD or Meade ACF" [15].
-- **RASA.** No secondary; the lens group is tilted, and the RASA manuals' direction rule is
+- **RASA.** No secondary-mirror adjustment; the primary and corrector are fixed and the lens group is tilted [6], and the RASA manuals' direction rule is
   "towards the thin side" [6], the opposite wording from SCT guides (see
   [identification and correction](identification-correction.md)).
 

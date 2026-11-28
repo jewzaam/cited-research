@@ -15,13 +15,13 @@ refractors with flatteners and are applied to SCT trains by analogy.
 |---|---|---|---|
 | EdgeHD 9.25 / 11 / 14 | 146.05 mm | sensor "within ±0.5mm" | [4] |
 | EdgeHD 8 | 133.35 mm | ±0.5 mm | [4] |
-| EdgeHD (KB definition) | 133.35 mm from the reducer plate, 146.05 mm from the baffle-tube lock ring | none stated | [9] |
+| EdgeHD (KB definition) | 133.35 mm from the reducer plate, 146.05 mm from the baffle-tube lock ring (a different datum from [4], which gives 133.35 mm for the EdgeHD 8) | none stated | [9] |
 | EdgeHD 11 + 0.7x reducer | 146 mm, "same with or without the focal reducer" | "within 1-3 mm depending on the size of your imaging sensor" | [7] |
 | C11 EdgeHD, seeing-limited model | 146.05 mm | ±20 mm at 1" seeing; ±50 mm (APS-C) or ±20 mm (full frame) at 2"; 10% spot-growth criterion | [27] |
 | Celestron 0.63x reducer-corrector | 105 mm | more than "a few millimeters" off degrades the edge | [8] |
 | Starizona SCT Corrector IV | 90.3 mm | "critical" | [15] |
 | C5 / C6 / C8 back focus | ~127 mm | — | [9] |
-| RASA 8 | 29 mm | "within 1 mm" | [5] |
+| RASA 8 | 29 mm ([9] gives a range of about 25-29 mm) | "within 1 mm" | [5], [9] |
 | RASA 11 v2 | 72.8 mm | — | [6], [9] |
 | RASA 8 (practice) | 28.5 mm best vs 29 mm nominal; 0.1 mm shims matter | — | [43] |
 
@@ -49,8 +49,9 @@ gradient") [35]; one side of the sensor too close and the other too far [58].
 
 **Telling it from collimation.**
 
-- The tilt plane is linear across the sensor; curvature is a bowl; collimation in an aplanatic
-  train shows as one-sided elongation with comatic flare [35], [15], [66].
+- The tilt plane is linear across the sensor; curvature is a bowl [35]; collimation shows as
+  one-sided elongation with a coma corrector [15] or as field-wide coma in an aplanatic SCT
+  [66].
 - Rotation test: "If the astigmatism rotates with the camera or diagonal, it's likely tilt or
   mechanical. If it remains fixed relative to the telescope, suspect residual miscollimation
   or optical stress" and "Corner asymmetry that swaps sides with camera rotation is a tilt
@@ -85,8 +86,9 @@ source.
 
 ## Mirror shift, flop and locks
 
-**Signature.** Image jumps when the focus direction reverses (shift); focus and collimation
-change with pointing, "often ... when moving through the meridian" (flop) [10]; trails with
+**Signature.** Image jumps when the focus direction reverses (shift); focus changes with
+pointing, "often ... when moving through the meridian" (flop) [10], and a forum thread reports
+collimation changing with pointing [64]; trails with
 a clean guide log when guiding with a guide scope, which gives no hint [45].
 
 **Measure.** Collimate near the zenith, then check a star about 35° up east and west; the
@@ -99,20 +101,20 @@ tightened after focusing for astrophotography [3]; an off-axis guider compensate
 meridian crossings [59].
 
 **Contradiction on mirror locks.** One Celestron page recommends mirror locks against flop
-for astrophotography [10]; another says the C14 locks "are intended for scope transport only"
-and "Never focus when these locks are engaged" [11]; the EdgeHD 14 addendum describes its
-lock screws as shipping locks [12]. A forum report says a lock bolt left collimation
+for astrophotography and, on the same page, says the C14 locks "are intended for scope
+transport only" [10]; another says the locks "should be used when the telescope is
+transported, not to prevent mirror shift" and "Never focus when these locks are engaged"
+[11]; the EdgeHD 14 addendum describes its lock screws as shipping locks [12]. A forum report says a lock bolt left collimation
 "rubbish" [63], while Mollise calls locking down the primary the "only true cure" [59]. An
 owner notes oblong stars from internal flexure even with the primary fixed [64]. The lock
 hardware differs by model; the manual for the specific tube decides.
 
 ## Field curvature
 
-A classic SCT's edge best focus is about 0.6 mm in front of the focal plane (8" example) [4];
+In an 8-inch coma-free SCT example, edge best focus is about 0.6 mm in front of the focal plane [4];
 field-curvature elongation "points to the center of the field" and worsens outward [45];
 "Petzval field curvature ... is not affected by the corrector" [66]. Signature: rotationally
-symmetric; Hocus Focus reports a curvature radius and can exclude uncorrectable corners from
-the tilt fit [35]. Correction is a flattener or reducer-flattener with correct spacing [8],
+symmetric; Hocus Focus reports tilt and curvature separately [35]. Correction is a flattener or reducer-flattener with correct spacing [8],
 [15].
 
 ## Other mimics
@@ -127,7 +129,8 @@ the tilt fit [35]. Correction is a flattener or reducer-flattener with correct s
 | Pattern | Likely fault | Discriminating test | Sources |
 |---|---|---|---|
 | Centred defocused star not concentric after equilibrium | Collimation | Re-centre; if it persists, adjust the secondary (SCT) or lens group (RASA) | [1], [6], [22], [64] |
-| Elongated on one side, round on the opposite side, comatic, in a corrected or aplanatic train | Collimation | Defocused centred star; small secondary turns improve the edge | [15], [66] |
+| Elongated on one side, round on the opposite side (classic SCT with a coma corrector) | Collimation | Defocused centred star; small secondary turns improve the edge | [15] |
+| Coma of the same orientation across the whole field (aplanatic SCT) | Collimation | Defocused centred star | [66] |
 | One edge sharp, opposite edge soft at every focuser position; linear focus gradient | Sensor tilt | Focus-sweep plane fit; ASTAP tilt ≥20% | [35], [32] |
 | Asymmetry swaps sides when the camera is rotated | Tilt or mechanics | Rotate the camera 90-180° and re-measure | [55] |
 | Asymmetry stays fixed to the tube when the camera is rotated | Collimation or optical stress | Same test | [55] |
@@ -141,7 +144,7 @@ the tilt fit [35]. Correction is a flattener or reducer-flattener with correct s
 | Round in short subs, elongated in long ones | Tracking or guiding | Trail length vs exposure | [45] |
 | Same-direction elongation over the whole frame | Tracking or mechanics | Check guiding and balance | [56] |
 | Bloated, round stars; collimation arrow jumping | Seeing | Wait for better seeing | [45], [22] |
-| Defocused distortion that flips through focus | Astigmatism or pinched optics, not coma | Compare inside and outside focus | [47], [73] |
+| Defocused distortion that flips through focus | Astigmatism or pinched optics, not coma | Compare inside and outside focus | [47], [69] |
 | Tri-lobed stars after good collimation (classic Meade) | Corrector rotation or pinched optics (anecdotal) | Check corrector index marks | [60] |
 
 ## Gaps and Limitations
