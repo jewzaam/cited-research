@@ -91,7 +91,7 @@ Duplicate work also shows up in real repositories. "duplicate PRs" is one reject
 Claude Code's headless JSON output "includes total_cost_usd". These figures "are client-side estimates and can differ from your actual bill" [21]. See [human-attention.md](human-attention.md) for cost attribution.
 
 - Each Copilot session that runs on GitHub Actions has a maximum execution time of 59 minutes, which "cannot be extended or bypassed" [19].
-- An unresolved attempt uses on average over 4 times more resources than a successful one [103].
+- For one system (SWE-Agent with GPT-4o-mini), an unresolved attempt uses on average over 4 times more resources than a successful one [103].
 
 ## Usage limits and unattended runs (field reports)
 

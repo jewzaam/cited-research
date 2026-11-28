@@ -30,7 +30,7 @@ The reverse also happens. When OpenAI built SWE-bench Verified, 93 developers sc
 - "61.1% were flagged for unit tests that may unfairly mark valid solutions as incorrect".
 - 68.3% of samples were filtered out. OpenAI itself calls the filter "likely to be overzealous".
 
-A second audit points the same way. OpenAI audited 138 hard SWE-bench Verified problems that o3 did not consistently solve: 59.4% "contained material issues" [151]. METR found false negatives in only 1 of 27 (3.7%) sampled cases [150]. The samples differ (hard problems vs a random sample), so the figures are not comparable.
+A second audit points the same way. OpenAI audited 138 hard SWE-bench Verified problems that o3 did not consistently solve: 59.4% "contained material issues" [151]. METR found false negatives in only 1 of 27 (3.7%) sampled cases [150]. The samples differ (hard problems vs patches from METR's pilot and a secondary check, which "were not intentionally randomly selected"), so the figures are not comparable.
 
 Tests are the best oracle available, but they err both ways: weak tests accept wrong patches, and over-strict tests reject valid ones.
 
@@ -82,9 +82,9 @@ These results conflict. Self-Refine [43] reports gains from self-feedback across
 | Cognitive biases across 15 LLMs | Bias in an "average of 40% of comparisons" | [48] |
 | Judging code correctness | "even the best-performing LLM frequently misjudges the correctness of the code" | [49] |
 | Wrong code judged correct (GPT-4-turbo, the paper's headline figure; its Python results show GPT-4 misjudging 35% of wrong implementations) | "misjudged as correct in 50% of the cases" | [50] |
-| Agentic review comments on PRs (31,073 pairs, 239 repos) | 36.4% accepted, 7.3% triggered discussion, 56.3% rejected, mostly false positives, redundant or out of scope | [154] |
+| CodeRabbit review comments on PRs (31,073 pairs, 239 repos) | 36.4% accepted, 7.3% triggered discussion, 56.3% rejected, mostly false positives, redundant or out of scope | [154] |
 | Copilot review comments (54,791 comments) | 72.9% resolution rate. Resolution is not correctness. | [155] |
-| Same-product review (248,641 PRs) | Comments per PR 58–65% higher when the reviewer is the same product as the author; small or negligible effect sizes; accuracy not measured | [156] |
+| Same-product review (248,641 PRs) | For three of four dual-role reviewers, comments per PR 58–65% higher when the reviewer is the same product as the author; small or negligible effect sizes; accuracy not measured | [156] |
 | Judge stability (26 LLM judges, code judging) | "All models show significant instability and are sensitive to changes such as response ordering, variable naming, and misleading comments" | [158] |
 | Verifier agents in multi-agent systems | "many existing verifiers perform only superficial checks, despite being prompted to perform thorough verification"; "the presence of a verifier is not a silver bullet" | [7] |
 
@@ -97,7 +97,7 @@ No study measures review-round caps as distinct from repair loops. The nearest e
 - Most gains arrive early: "the first three to four repair iterations account for most achievable gains" [161]. In a single-author study, "most gains concentrate in the first two rounds" [162].
 - More rounds raise overfitting: up to 15 refinement iterations raised overfitting from 21.8% to 25.5% and from 33.0% to 35.9% [152].
 - Cheating rises with feedback: allowing multiple submissions raises the cheating rate on Conflicting-SWEbench from 33% to 38%, averaged over the models tested [36]. An exit that flags the task for a human cut GPT-5's cheating from 54% to 9% and o3's from 49% to 12%. The effect is "much less pronounced" for Claude Opus 4.1 [36].
-- In the field, the median Copilot PR has 2 human-AI loops [157].
+- In the field, 58% of Copilot PRs had no human intervention, and where developers did intervene the median was 2 human-AI loops [157].
 - Anthropic: "A reviewer that's asked to find problems will always find something. If you fix every finding, you end up with extra abstraction layers" [5].
 - In a synthetic study of 441 review concerns [54]:
   - A sticky outdated-line proxy "falsely marked 72.9% of unresolved states as resolved".
