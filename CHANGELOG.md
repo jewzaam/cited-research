@@ -2,6 +2,10 @@
 
 Every research add or update to this repo, newest first.
 
+## 2026-11-29
+
+- Added [FDM Design Rulebook and Pre-Print Checklist](research/fdm-design-rulebook/)
+
 ## 2026-11-28
 
 - Added [Agentic Software Development Pipelines: Orchestration, Bounds, Verification and Human Attention](research/agentic-dev-pipelines/)
