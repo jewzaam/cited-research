@@ -1,0 +1,27 @@
+# Quantitative schedule-risk tools
+
+Dimension: tools where a risk is an event with a probability and a duration impact, simulated with Monte Carlo on top of the base schedule. Sources: see [citations](../citations.md) (#1-19).
+
+## Per-tool findings
+
+| Tool | How a risk is recorded | Kept separate from base estimate? | Enterprise / multi-user (as stated) | Integrations (as stated) | Price (as stated) |
+|---|---|---|---|---|---|
+| Oracle Primavera Cloud | Register holds "descriptions, status, probabilities, impacts" [1]; risk factors "expressed as a percentage" [3]; activity uncertainty as min / most likely / max duration [2]; iteration analysis compares deterministic values with random scenarios [4] | Yes. Monte Carlo uses activity uncertainty plus "schedule impact values from assigned threats, opportunities, or risk factors"; unassigned risks "applied directly to the project finish date" [2]; multiple project-level impacts are added cumulatively [3] | Cloud product; program-level register and workspace library of reusable risks; approval workflows [1]. "Quantitative risk analysis is available only in the context of projects" [1] | P6 import [2]; Jira/GitHub/Azure DevOps not stated | Not stated |
+| Safran Risk | Probability (default 100%), impact category Schedule or Cost, relative (percentage) or absolute (added to the activity's deterministic duration); absolute schedule impact "can be given in days or hours" [5] | Yes. Pre- and post-mitigation impacts; risks can be included/excluded per analysis [5][7]; a 2015 Safran blog says uncertainty risks are included in the schedule driver and sensitivity analysis [9] | "Global Risks... build a corporate Risk structure to support your entire portfolio" [6]; SSO and permissions not stated | Excel import/export, XML [5]; third-party trainer says P6 / Microsoft Project import [10]; Jira/GitHub not stated | Not on Safran pages; Vose: "publish[es] no prices" [16] |
+| Deltek Acumen Risk | Vendor: "automated risk register with scoring, prioritization, and activity mapping" [11]; field-level detail not available (official help pages returned 404) | Third-party trainer lists scenarios "uncertainty only", "uncertainty and risk events (no mitigation)", and mitigated variants [12] | "Assign enterprise risks to projects" (PPM Risk) [11]; SSO not stated | Exports risk-adjusted schedules to Open Plan, P6, MS Project [11]; Jira not stated | "On request" [16] |
+| Lumivero @RISK / ScheduleRiskAnalysis | Excel-based: "Build risk registers in your spreadsheet that link to your schedule models and add delays or costs as risk events occur" [14] | User-built in Excel; SRA "preserv[es] 100% of the integrity and logic of your original model" [14] | Windows desktop Excel only; volume licensing for nine or more licenses; Predict! for portfolio registers [13][14] | P6 / MS Project files, Power BI export [13][14] | ~$5,510/yr, ~$16,530 for 3 years per Vose [16] |
+| Vose Tamara | Six risk-event kinds; "Each has a chance or a frequency and a range of impact"; example "Equipment delivery late: 30% chance, 1 to 3 weeks" [15] | Yes: "Tamara models risk events separately from everyday uncertainty" [15]. Vendor-authored | Windows desktop, single computer or network license; Pelican is a "Web platform – Quantitative risk register" [15] | P6, MS Project, Planner Premium, Pelican [15] | Up to EUR 2,150 per user per year [15]; USD 2,570 / 5,140 / 7,710 for 1 / 2 / 3 years [16] |
+| RiskyProject (Intaver) | Risk events with fixed or relative delay, cost increase, task restart/end/cancel; global and local risks [17] | Lite runs Monte Carlo on three-point estimates "and risk events"; results compared to baseline [17] | Feature table marks (flattened in extraction, so edition assignment is inferred) suggest only Enterprise has a shared register, multi-user roles and permissions [17] | MS Project add-in, Primavera integration, Excel [17] | Lite $685/yr [17]; Professional $979/yr per Vose citing Intaver (Intaver Professional page unreadable) [16] |
+| Hulett risk-driver method | Probability plus multiplicative impact range (e.g. 0.95 / 1.05 / 1.25), applied to all affected activities [18] | Yes: estimating error is kept as a separate 100%-probability range [18] | Method, not a product | n/a | n/a |
+| Microsoft Project Online | Required fields Title, Probability, Impact; Exposure is "the product of your Probability by Impact" [19] | No simulation; impact scale is arbitrary [19] | SaaS subscription via Project Web App; team members can enter risks [19] | Not stated | Not stated |
+
+## Worked evidence that the separation matters
+
+Hulett's case: the deterministic finish date "is less than 1% likely"; P80 is 359 days later, of which funding risk accounts for 135 days (38%) and estimating uncertainty 109 days (30%); reducing the funding risk probability from 70% to 30% moves P80 92 days earlier [18]. Typical analyses use "perhaps 20 - 40 risks" [18]. This is a single practitioner-published case.
+
+## Gaps and limitations
+
+- No readable page for any tool mentions Jira, GitHub, Azure DevOps or SSO/SAML.
+- Every quantitative tool assumes an activity network (P6 or MS Project) [2][14][15][16]; a team that tracks work as a backlog has no such network.
+- Vose's comparison [16] is a competitor's review "based primarily on available documentation"; its prices and feature scores should be read that way.
+- Unread: Deltek Acumen help pages, Intaver Professional page (see [citations](../citations.md#inaccessible-or-empty-sources-not-cited-for-any-claim)).

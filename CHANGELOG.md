@@ -2,6 +2,10 @@
 
 Every research add or update to this repo, newest first.
 
+## 2026-12-01
+
+- Added [Risk Registry Software for Development Teams in a Large Organization](research/risk-registry-software/)
+
 ## 2026-11-29
 
 - Added [FDM Design Rulebook and Pre-Print Checklist](research/fdm-design-rulebook/)
