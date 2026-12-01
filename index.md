@@ -883,3 +883,11 @@ the path, summary, dimensions covered, and last revision date.
 - **Dimensions:** orientation and overhangs, support avoidance, strength and anisotropy, tolerances and clearances, fasteners and threads, clamps/snaps/hinges, materials and heat, large flat parts, time and material efficiency, CAD pre-print checks
 - **Last revised:** 2026-11-29
 - **Status:** Active
+
+## [Risk Registry Software for Development Teams in a Large Organization](research/risk-registry-software/README.md)
+
+- **Path:** [research/risk-registry-software/](research/risk-registry-software/)
+- **Summary:** Which existing software lets many development teams record known risks with a likelihood and a time impact while keeping estimates on the expected path. On the pages read, no single tool is documented as meeting every requirement: schedule-risk tools (Primavera Cloud, Safran Risk, Deltek Acumen, Vose Tamara, RiskyProject, Lumivero) record probability with a duration impact and run Monte Carlo but need a P6 or MS Project schedule; Jira risk apps (ProjectBalm, BOJA, Hedge, easeRisk and others) and Jira Align fit team workflow but document ordinal scales, with two unconfirmed routes to a numeric value; enterprise GRC and PPM platforms (Archer, LogicGate, ServiceNow, Riskonnect, Clarity, Planview) scale but target compliance, and only Riskonnect claims schedule Monte Carlo. Peer-reviewed work criticizes multiplying ordinal scores. 80 citations, independently audited (69 of 78 verified at first pass, all findings resolved); two search backends passed the health probe, and fetches used a local stand-in for the sandbox fetch service.
+- **Dimensions:** quantitative schedule-risk tools, developer-tool-native risk tracking, enterprise GRC/PPM and open source, method evidence and counter-perspectives
+- **Last revised:** 2026-12-01
+- **Status:** Active
